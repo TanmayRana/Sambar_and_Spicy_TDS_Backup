@@ -32,7 +32,9 @@ jobs:
       - name: Install PostgreSQL client and age
         run: |
           sudo apt-get update
-          sudo apt-get install -y postgresql-client age
+          sudo apt-get install -y postgresql-client curl
+          curl -sSL https://github.com/FiloSottile/age/releases/download/v1.3.1/age-v1.3.1-linux-amd64.tar.gz | tar -xz -C /tmp
+          sudo mv /tmp/age/age /tmp/age/age-keygen /usr/local/bin/
 
       - name: Install Python dependencies
         run: |
