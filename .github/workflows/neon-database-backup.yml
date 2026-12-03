@@ -2,7 +2,7 @@ name: Neon Database Backup
 
 on:
   schedule:
-    - cron: '30 0,6,12,18 * * *'
+    - cron: '0 * * * *'
   workflow_dispatch:
 
 concurrency:
@@ -53,8 +53,8 @@ jobs:
           HEALTHCHECK_PING_URL: ${{ secrets.HEALTHCHECK_PING_URL }}
           BACKUP_ENABLED: ${{ vars.BACKUP_ENABLED || 'true' }}
           BACKUP_ENVIRONMENT: ${{ vars.BACKUP_ENVIRONMENT || 'production' }}
-          BACKUP_INTERVAL_HOURS: ${{ vars.BACKUP_INTERVAL_HOURS || '48' }}
-          BACKUP_CHECK_INTERVAL_HOURS: ${{ vars.BACKUP_CHECK_INTERVAL_HOURS || '6' }}
+          BACKUP_INTERVAL_HOURS: ${{ vars.BACKUP_INTERVAL_HOURS || '1' }}
+          BACKUP_CHECK_INTERVAL_HOURS: ${{ vars.BACKUP_CHECK_INTERVAL_HOURS || '1' }}
           BACKUP_TIMEZONE: ${{ vars.BACKUP_TIMEZONE || 'Asia/Kolkata' }}
           BACKUP_RETENTION_DAYS: ${{ vars.BACKUP_RETENTION_DAYS || '30' }}
           BACKUP_MONTHLY_RETENTION: ${{ vars.BACKUP_MONTHLY_RETENTION || '6' }}
