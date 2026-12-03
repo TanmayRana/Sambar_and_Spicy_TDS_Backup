@@ -115,6 +115,7 @@ class DatabaseManager:
         self, conn: psycopg.Connection
     ) -> Tuple[int, str, datetime]:
         """Read current_version and schema_fingerprint in a REPEATABLE READ READ ONLY transaction."""
+        conn.commit()
         with conn.cursor() as cur:
             cur.execute("BEGIN TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY")
             cur.execute("SELECT current_version, NOW() AS snap_at FROM backup_admin.backup_state WHERE id = 1")

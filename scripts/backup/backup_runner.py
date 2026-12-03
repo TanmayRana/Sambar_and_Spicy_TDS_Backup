@@ -263,6 +263,7 @@ def main() -> int:
 
             except Exception as exc:
                 logger.exception("Backup failed at stage %s: %s", current_stage, exc)
+                conn.rollback()
                 is_fatal = isinstance(exc, FatalBackupError)
                 next_retry = None if is_fatal else datetime.now(timezone.utc) + timedelta(hours=config.check_interval_hours)
                 state_after = db.get_backup_state(conn)
