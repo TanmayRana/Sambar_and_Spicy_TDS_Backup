@@ -217,7 +217,7 @@ FOR EACH STATEMENT
 EXECUTE FUNCTION backup_admin.mark_database_changed();
 
 CREATE TRIGGER trg_users_backup_change_upd
-AFTER UPDATE OF username, email, password_hash, full_name, role, is_active, phone
+AFTER UPDATE OF username, password_hash, full_name, role, is_active
 ON public.users
 FOR EACH STATEMENT
 EXECUTE FUNCTION backup_admin.mark_database_changed();
