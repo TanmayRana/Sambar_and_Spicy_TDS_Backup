@@ -279,10 +279,21 @@ def main() -> int:
                     action_required=is_fatal,
                     tz_name=config.timezone,
                 )
+                stage_to_status = {
+                    "CONNECT_DB": "FAILED_CONNECTION",
+                    "CONNECT_DRIVE": "FAILED_AUTHENTICATION",
+                    "DUMP": "FAILED_DUMP",
+                    "VALIDATE_DUMP": "FAILED_VALIDATION",
+                    "ENCRYPT": "FAILED_ENCRYPTION",
+                    "UPLOAD": "FAILED_UPLOAD",
+                    "VERIFY_REMOTE": "FAILED_VERIFICATION",
+                    "UPLOAD_MANIFEST": "FAILED_UPLOAD",
+                    "FINALIZE": "FAILED_FINALIZATION",
+                }
                 db.record_backup_failure(
                     conn=conn,
                     backup_id=backup_id,
-                    status=f"FAILED_{current_stage}"[:40],
+                    status=stage_to_status.get(current_stage, "FAILED_FINALIZATION"),
                     error_stage=current_stage,
                     error_message=str(exc),
                     next_retry_at=next_retry,
