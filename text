@@ -1,0 +1,2504 @@
+# Sambar & Spicy – Production-Ready Automatic Neon Database Backup to Google Drive
+
+## 1. Project context and implementation objective
+
+I have an existing restaurant billing and inventory management backend application named Sambar & Spicy.
+
+My existing application uses:
+
+- Spring Boot
+- Java 17
+- Maven
+- Spring Data JPA
+- Hibernate
+- Neon PostgreSQL database
+- Flyway database migrations
+- Spring Security and JWT authentication
+- Redis
+- ImageKit
+- Render Free Tier hosting
+- Docker deployment
+
+The application manages restaurant billing, bill items, payments, menu items, inventory, stock purchases, stock movements, operating expenses, users and business reports.
+
+I need a complete, production-ready, fully automatic database backup system that stores encrypted database backups inside my personal Google Drive account.
+
+The backup process must run automatically every two days whenever meaningful database changes exist.
+
+My application is used in a café. Sometimes the café remains closed for one or more days. During these days, if the database has not changed, the system must not generate unnecessary duplicate backups.
+
+The backup system must automatically handle database failures, network problems, upload failures, authentication issues, storage limitations, interrupted executions, retries and email notifications.
+
+The system must be lightweight, secure, reliable and designed to operate within free-tier limits wherever possible.
+
+Implement actual working code, not only documentation or theoretical examples.
+
+---
+
+## 2. Existing project inspection
+
+Before implementing anything, inspect my complete existing Spring Boot project.
+
+Review:
+
+- pom.xml
+- Dockerfile
+- Application configuration files
+- Database connection configuration
+- Existing Flyway migrations
+- Entity classes
+- Repository classes
+- Service classes
+- Billing transaction boundaries
+- Inventory transaction boundaries
+- Authentication and session management
+- Audit logging
+- Existing scheduled tasks
+- Existing GitHub workflows
+- Existing unit and integration tests
+- .gitignore and .dockerignore
+
+My uploaded project currently contains Flyway migrations V1 through V9.
+
+Create the next available migration, expected to be:
+
+src/main/resources/db/migration/V10__add_database_backup_tracking.sql
+
+Verify that V10 is still available in the working repository before creating it.
+
+Do not modify previously applied Flyway migrations.
+
+Do not break any existing API, database relationship, billing operation, inventory operation, report or authentication functionality.
+
+Avoid unnecessary changes to existing Java code.
+
+---
+
+## 3. Architecture requirements
+
+Implement the backup system independently of the running Spring Boot application.
+
+Architecture:
+
+Spring Boot Application → Neon PostgreSQL
+
+GitHub Actions Scheduler → Neon PostgreSQL → Backup Worker → Google Drive
+
+Backup Worker → Email Notification API
+
+Backup Worker → Independent Monitoring Service
+
+My Spring Boot backend is hosted on Render Free Tier using Docker.
+
+Render can suspend the application during inactivity. Therefore, Spring Boot @Scheduled must not be the primary backup scheduling mechanism.
+
+Do not depend on the following:
+
+- Render application being awake.
+- Any user opening the application.
+- Any frontend API request.
+- Any manual backup button.
+- Any external service repeatedly waking Render.
+- Render's temporary filesystem.
+- A continuously running background thread inside Spring Boot.
+
+Use GitHub Actions as the independent scheduler.
+
+Use Python as the backup orchestration worker.
+
+Use native PostgreSQL utilities for database backup and recovery.
+
+The existing Spring Boot application must continue operating normally without unnecessary CPU, RAM or disk usage caused by database backups.
+
+Do not introduce another paid hosting service unless explicitly approved.
+
+---
+
+## 4. Backup configuration
+
+Use the following default configuration values:
+
+- Backup interval: 48 hours
+- Scheduler check interval: 6 hours
+- Backup timezone: Asia/Kolkata
+- Internal timestamps: UTC
+- Initial backup: Enabled
+- Change-based backup: Enabled
+- Backup compression: Enabled
+- Backup encryption: Enabled
+- Remote integrity verification: Enabled
+- Automatic retries: Enabled
+- Success email notification: Enabled
+- Failure email notification: Enabled
+- Recovery email notification: Enabled
+- No-change email notification: Disabled
+- Regular retention period: 30 days
+- Monthly backup retention: 6 months
+- Minimum retained successful backups: 5
+- Storage warning threshold: 80%
+- Storage critical threshold: 95%
+- Maximum upload retries: 4, excluding initial attempt
+- Maximum workflow duration: Initially 30 minutes
+- Backup stale-data alert threshold: 60 hours
+- Scheduler monitoring grace period: 2 hours
+
+Make these values configurable through GitHub Actions variables or environment variables.
+
+Do not hardcode configurable values throughout the source code.
+
+---
+
+## 5. Automatic backup scheduler
+
+Create:
+
+.github/workflows/neon-database-backup.yml
+
+Schedule the backup worker four times per day.
+
+Use the following UTC cron schedule:
+
+```yaml
+on:
+  schedule:
+    - cron: '30 0,6,12,18 * * *'
+  workflow_dispatch:
+```
+
+This corresponds to approximately:
+
+- 06:00 AM IST
+- 12:00 PM IST
+- 06:00 PM IST
+- 12:00 AM IST
+
+The workflow must check whether a backup is required.
+
+It must not generate a backup on every scheduled execution.
+
+Use GitHub Actions workflow concurrency:
+
+```yaml
+concurrency:
+  group: sambar-spicy-production-backup
+  cancel-in-progress: false
+```
+
+Use limited permissions:
+
+```yaml
+permissions:
+  contents: read
+```
+
+Requirements:
+
+- Run from the default branch.
+- Use a private repository where possible.
+- Do not require manual workflow approval for scheduled execution.
+- Do not expose production secrets to pull requests from untrusted branches.
+- Use pinned and reviewed GitHub Actions dependencies.
+- Set an execution timeout.
+- Configure cleanup steps that run even after ordinary failures.
+- Use workflow_dispatch only for optional testing or emergency execution.
+- Do not require manual triggers for normal recurring backups.
+
+GitHub Actions scheduling is best-effort.
+
+With a 48-hour backup interval and six-hour checks, normal backup intervals can reach approximately 54 hours, excluding unexpected scheduling delays and failures.
+
+Document this clearly.
+
+If a strict 48-hour recovery-point requirement becomes necessary, use a shorter eligibility interval or a more reliable scheduler.
+
+---
+
+## 6. Intelligent database change detection
+
+This is one of the most important requirements.
+
+Do not generate another backup if meaningful business data has not changed since the last verified successful backup.
+
+Do not use only:
+
+- Last login date.
+- Latest bill creation date.
+- Number of bills.
+- Total table row count.
+- Latest updated_at timestamp.
+- PostgreSQL statistics counters.
+- Asynchronous application audit logs.
+
+These methods can miss deleted records, cancelled bills, direct SQL modifications, stock corrections and rolled-back transactions.
+
+Implement transactional change tracking inside PostgreSQL.
+
+Create a dedicated schema:
+
+backup_admin
+
+Create the following tables:
+
+1. backup_state
+2. backup_history
+3. backup_notification_outbox
+
+Add additional structures only where genuinely necessary.
+
+### 6.1 Backup state table
+
+Use the following as a reference design:
+
+```sql
+CREATE SCHEMA IF NOT EXISTS backup_admin;
+
+CREATE TABLE backup_admin.backup_state (
+    id SMALLINT PRIMARY KEY CHECK (id = 1),
+
+    database_instance_id UUID NOT NULL,
+
+    current_version BIGINT NOT NULL DEFAULT 0,
+    last_backup_version BIGINT NOT NULL DEFAULT -1,
+
+    last_success_at TIMESTAMPTZ,
+    last_snapshot_at TIMESTAMPTZ,
+    last_check_at TIMESTAMPTZ,
+    last_change_at TIMESTAMPTZ,
+    pending_since TIMESTAMPTZ,
+
+    last_backup_id UUID,
+    last_schema_fingerprint VARCHAR(64),
+
+    consecutive_failures INTEGER NOT NULL DEFAULT 0,
+    next_retry_at TIMESTAMPTZ,
+
+    force_backup BOOLEAN NOT NULL DEFAULT FALSE
+);
+```
+
+Initialize the singleton row through the Flyway migration.
+
+Generate a unique database instance identifier using functionality supported by the actual PostgreSQL version.
+
+The database instance identifier must help distinguish production databases, restored databases and replacement environments.
+
+### 6.2 Change-tracking function
+
+Implement a transaction-safe change-tracking function.
+
+Reference:
+
+```sql
+CREATE OR REPLACE FUNCTION backup_admin.mark_database_changed()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = pg_catalog
+AS $$
+BEGIN
+    UPDATE backup_admin.backup_state
+    SET
+        current_version = current_version + 1,
+        last_change_at = clock_timestamp(),
+        pending_since = COALESCE(
+            pending_since,
+            clock_timestamp()
+        )
+    WHERE id = 1;
+
+    RETURN NULL;
+END;
+$$;
+```
+
+This is a reference implementation. Review and improve it based on actual transaction behavior and concurrency requirements.
+
+Secure the function ownership and privileges.
+
+Revoke unnecessary public execution permissions.
+
+Use explicitly qualified schema and table names.
+
+### 6.3 Business table triggers
+
+Create triggers for all relevant business tables.
+
+Example:
+
+```sql
+CREATE TRIGGER trg_bills_backup_change
+AFTER INSERT OR UPDATE OR DELETE OR TRUNCATE
+ON public.bills
+FOR EACH STATEMENT
+EXECUTE FUNCTION backup_admin.mark_database_changed();
+```
+
+Use the actual table names from my existing database migrations.
+
+Track the following data categories:
+
+- Bills.
+- Bill items.
+- Bill payments.
+- Bill cancellations.
+- Billing counters and numbering.
+- Menu items.
+- Menu categories.
+- Inventory items.
+- Inventory stock.
+- Stock purchases.
+- Stock purchase details.
+- Stock movements.
+- Operating expenses.
+- Store settings.
+- Business configuration.
+- User creation and updates.
+- Password changes.
+- Role and permission changes.
+- Business-critical audit records.
+
+The following operations should not independently trigger backups unless they modify meaningful business data:
+
+- Routine login activity.
+- Refresh token rotation.
+- Temporary sessions.
+- Redis cache changes.
+- Health checks.
+- Backup history updates.
+- Backup notification updates.
+- Scheduler status updates.
+- Temporary technical logs.
+
+If user login updates a last-login column in the user table, avoid treating that change alone as a meaningful user-data modification.
+
+Use column-specific or transition-table-based change detection where necessary.
+
+A statement-level trigger can execute even when zero rows are affected. Improve the implementation to avoid unnecessary change detection for zero-row updates, deletes and no-op updates where practical.
+
+Conservative false-positive backup generation is preferable to missing actual business changes.
+
+### 6.4 Transaction rollback
+
+Change tracking must participate in the same transaction as the business operation.
+
+For example:
+
+1. Cashier starts a billing transaction.
+2. Bill and bill items are inserted.
+3. Change version increases.
+4. Payment processing fails.
+5. Entire transaction rolls back.
+
+The change-version modification must also roll back.
+
+Never persist business change tracking independently of an unsuccessful transaction.
+
+### 6.5 Performance and concurrency
+
+A singleton version counter can create write contention.
+
+Test concurrent billing and inventory transactions against real PostgreSQL.
+
+Measure:
+
+- Transaction duration.
+- Lock waiting.
+- Concurrent bill generation.
+- Deadlock behavior.
+- Additional database CPU usage.
+- Change-tracking overhead.
+
+If singleton counter contention becomes significant, implement a safer alternative such as per-table counters or a transactional change journal with correct snapshot semantics.
+
+Do not assume that the highest allocated sequence number represents the latest committed transaction. PostgreSQL sequences are not transactional.
+
+Correctness is more important than simply selecting MAX(id).
+
+### 6.6 Database schema changes
+
+Detect schema changes independently from business table changes.
+
+Generate a stable fingerprint of applied Flyway migrations.
+
+Include relevant migration versions and checksums.
+
+Also handle schema modifications performed outside Flyway, either through a controlled schema fingerprint or by enforcing that production schema changes always use Flyway.
+
+When a new business table is introduced, ensure it is registered for backup change tracking.
+
+Add a test or validation mechanism that identifies business tables missing change-tracking configuration.
+
+---
+
+## 7. Backup decision engine
+
+Implement a dedicated backup decision service.
+
+Each scheduled execution must determine whether a new backup is necessary.
+
+The decision order must be:
+
+1. Validate configuration.
+2. Connect to Neon.
+3. Acquire an exclusive backup-worker advisory lock.
+4. Reconcile interrupted and incomplete backup operations.
+5. Retry pending email notifications.
+6. Validate the latest successful remote backup reference.
+7. Check for forced backup requirements.
+8. Check whether the first backup has been completed.
+9. Compare current database version with the last successful backup version.
+10. Compare current schema fingerprint with the last backed-up schema fingerprint.
+11. Check previous backup failure state.
+12. Calculate time elapsed since the last successful snapshot.
+13. Determine whether to generate or skip the backup.
+
+### 7.1 First backup
+
+If no verified successful backup exists:
+
+Generate an initial backup regardless of the current database change version.
+
+Even if the database has no business records, create the initial baseline backup.
+
+### 7.2 Database unchanged
+
+If:
+
+current_version equals last_backup_version
+
+AND
+
+The schema fingerprint has not changed
+
+AND
+
+The latest successful backup remains available
+
+AND
+
+No forced recovery backup is required
+
+Then:
+
+SKIPPED_NO_CHANGES
+
+Do not generate a database dump.
+
+Do not upload anything.
+
+Do not send a regular notification email.
+
+Update the scheduler health status.
+
+### 7.3 Database changed but backup not due
+
+If meaningful changes exist but less than 48 hours have passed since the previous successful snapshot:
+
+SKIPPED_NOT_DUE
+
+Continue normal scheduled checks.
+
+### 7.4 Database changed and backup due
+
+If meaningful changes exist and at least 48 hours have passed:
+
+Generate a new full database backup.
+
+### 7.5 Previous backup failed
+
+If the previous required backup failed:
+
+Retry when the configured retry time is reached.
+
+Do not wait another 48 hours.
+
+Do not update last_success_at after a failed attempt.
+
+### 7.6 Missing successful backup
+
+If the latest verified backup is missing, trashed, corrupted or inaccessible:
+
+Investigate whether the error is temporary.
+
+If the backup is genuinely unavailable, generate a replacement backup when storage and authentication are available.
+
+Alert the administrator.
+
+### 7.7 Café closure example
+
+Monday 06:00 AM:
+
+Initial successful backup.
+
+Tuesday:
+
+New bills generated.
+
+Wednesday 06:00 AM:
+
+48 hours completed and changes detected.
+
+Generate backup.
+
+Thursday:
+
+Café closed. No changes.
+
+Skip.
+
+Friday:
+
+Café closed. No changes.
+
+Skip.
+
+Saturday and Sunday:
+
+Café closed. No changes.
+
+Skip.
+
+Next Monday 10:00 AM:
+
+Café opens and creates bills.
+
+Next Monday 12:00 PM:
+
+Scheduler detects changes and the previous successful backup is older than 48 hours.
+
+Generate backup.
+
+No unnecessary duplicate backups during café closure.
+
+### 7.8 Decision pseudocode
+
+```python
+if not latest_verified_backup_exists:
+    decision = "CREATE_BASELINE_OR_REPLACEMENT"
+
+elif force_backup:
+    decision = "CREATE_FORCED_BACKUP"
+
+elif previous_required_backup_failed:
+    if retry_is_due:
+        decision = "RETRY_BACKUP"
+    else:
+        decision = "SKIPPED_RETRY_NOT_DUE"
+
+elif not business_data_changed and not schema_changed:
+    decision = "SKIPPED_NO_CHANGES"
+
+elif hours_since_last_snapshot >= backup_interval_hours:
+    decision = "CREATE_BACKUP"
+
+else:
+    decision = "SKIPPED_NOT_DUE"
+```
+
+Ensure temporary Google Drive authentication failures are not incorrectly interpreted as proof that a remote backup has been deleted.
+
+---
+
+## 8. PostgreSQL backup generation
+
+Use native pg_dump.
+
+Do not manually query all tables using JPA and convert them to JSON, Excel or CSV.
+
+Use the direct, non-pooled Neon database connection.
+
+Require TLS and certificate validation where supported by the configured connection.
+
+Determine the PostgreSQL server major version before selecting the client tools.
+
+Install a compatible PostgreSQL client version.
+
+Prefer matching the server's major version.
+
+Reference backup command:
+
+```bash
+pg_dump \
+  --dbname="$NEON_DIRECT_URL" \
+  --format=custom \
+  --compress=6 \
+  --no-owner \
+  --no-acl \
+  --file="$BACKUP_FILE"
+```
+
+Do not expose connection strings containing credentials in logs or process arguments unnecessarily.
+
+Use securely constructed connection parameters, environment variables or a protected PostgreSQL password file where appropriate.
+
+The backup must include:
+
+- Table definitions.
+- Business data.
+- Primary keys.
+- Foreign keys.
+- Unique constraints.
+- Check constraints.
+- Indexes.
+- Views.
+- Required stored functions.
+- Required triggers.
+- Sequences.
+- Enum types.
+- Flyway migration history.
+- Required application schema objects.
+
+Identify extensions and PostgreSQL objects that require separate restore preparation.
+
+Database-level roles, grants, Neon project configuration and external service credentials must be separately documented.
+
+### 8.1 Backup metadata exclusion
+
+Avoid allowing frequently changing backup metadata to inflate business backups unnecessarily.
+
+Prefer keeping backup_admin schema definitions and trigger functions in the dump while excluding data from operational backup metadata tables.
+
+Use appropriate --exclude-table-data options after verifying the schema.
+
+This prevents broken trigger dependencies during recovery.
+
+Provide an idempotent recovery bootstrap script that:
+
+- Reinitializes backup state.
+- Creates a new database instance identifier.
+- Clears stale operational metadata.
+- Reinitializes required tracking structures.
+- Forces a new baseline backup.
+
+Ensure Flyway migration history remains valid.
+
+---
+
+## 9. Consistent database snapshots
+
+Handle database changes that occur while the backup is being generated.
+
+Example:
+
+06:00 AM:
+
+Backup begins at database version 150.
+
+06:01 AM:
+
+Cashier creates a new bill. Database version becomes 151.
+
+06:02 AM:
+
+Backup completes successfully.
+
+The backup must be recorded as version 150, not version 151.
+
+Version 151 must remain pending for a future backup.
+
+Use PostgreSQL exported snapshots.
+
+Implementation approach:
+
+1. Open a PostgreSQL connection.
+2. Acquire the session-level backup advisory lock.
+3. Start a repeatable-read transaction.
+4. Export a snapshot using pg_export_snapshot().
+5. Read the database change version using the same snapshot.
+6. Read the schema fingerprint using the same snapshot.
+7. Record snapshot timestamp and database identity.
+8. Pass the snapshot identifier to pg_dump using --snapshot.
+9. Keep the snapshot-exporting transaction open until pg_dump completes.
+10. Close the snapshot transaction safely.
+11. Validate and encrypt the generated archive.
+12. Upload to Google Drive.
+13. Verify the remote backup.
+14. Update last_backup_version using the captured snapshot version.
+
+Never use the latest live database version after pg_dump has completed.
+
+Do not keep a long-running snapshot transaction open during Google Drive upload or email delivery.
+
+When finalizing a successful backup, preserve pending changes that occurred after the captured snapshot.
+
+Do not unconditionally clear pending_since if newer changes remain.
+
+Handle schema migration and DDL conflicts safely.
+
+Use appropriate lock timeouts so backup generation does not unnecessarily block application operations.
+
+---
+
+## 10. Backup execution locking
+
+Prevent duplicate or overlapping backup executions.
+
+Use both:
+
+1. GitHub Actions concurrency control.
+2. PostgreSQL session-level advisory locking.
+
+The PostgreSQL advisory lock must remain active throughout the critical backup operation.
+
+Use a dedicated direct database connection for lock ownership.
+
+If another backup execution already holds the lock:
+
+Return SKIPPED_ALREADY_RUNNING.
+
+Do not start a second dump.
+
+Do not generate duplicate files.
+
+If the runner crashes or database connection closes, PostgreSQL must release the session-level advisory lock automatically.
+
+If the advisory lock connection is unexpectedly lost during processing, abort or reconcile safely rather than assuming exclusive ownership still exists.
+
+---
+
+## 11. Backup validation and encryption
+
+### 11.1 Local backup validation
+
+Before upload:
+
+- Confirm pg_dump exited successfully.
+- Confirm backup file exists.
+- Confirm backup file is not empty.
+- Confirm the archive is readable.
+- Verify expected schema and business table entries.
+- Check archive size against reasonable expectations.
+- Detect incomplete or suspicious dumps.
+
+Use:
+
+```bash
+pg_restore --list "$BACKUP_FILE"
+```
+
+Archive listing is only an initial structural check.
+
+Do not claim a backup is fully restorable without actual restore testing.
+
+### 11.2 Encryption
+
+Use the age encryption tool with public-key encryption.
+
+Do not implement custom encryption algorithms.
+
+Generate a public/private key pair during initial setup.
+
+The normal GitHub Actions workflow must only have the public encryption key.
+
+Keep the private decryption key securely offline or in a separately secured recovery environment.
+
+Reference:
+
+```bash
+age \
+  --recipient "$BACKUP_AGE_RECIPIENT" \
+  --output "$ENCRYPTED_FILE" \
+  "$BACKUP_FILE"
+```
+
+Never upload plaintext PostgreSQL backup files to Google Drive.
+
+After successful encryption:
+
+- Validate encrypted output.
+- Calculate encrypted file size.
+- Calculate SHA-256 checksum.
+- Remove plaintext temporary files when no longer required.
+
+Use a restricted temporary working directory.
+
+Apply restrictive file permissions.
+
+Do not upload database dumps as GitHub Actions artifacts.
+
+Do not commit database dumps to Git.
+
+### 11.3 Backup naming convention
+
+Use unique backup UUIDs.
+
+Example:
+
+sambar_spicy_production_20261202T003000Z_550e8400.dump.age
+
+The backup metadata file should use the same identifier:
+
+sambar_spicy_production_20261202T003000Z_550e8400.json
+
+Use UTC in filenames and IST in human-readable email notifications.
+
+Never overwrite previous successful backups simply because a filename or date matches.
+
+---
+
+## 12. Google Drive API integration
+
+Google Drive is the required backup storage destination.
+
+Do not use Cloudflare R2, AWS S3, Dropbox or other storage providers.
+
+Use Google Drive API v3.
+
+Use official Google authentication and API client libraries.
+
+Suggested Python libraries:
+
+- google-api-python-client
+- google-auth
+- google-auth-oauthlib
+- google-auth-httplib2
+
+Pin compatible dependency versions in requirements.txt.
+
+### 12.1 Authentication approach
+
+My backup destination is a personal Google Drive account.
+
+Use OAuth 2.0 user authentication with offline access.
+
+Do not depend on a service account owning files in personal My Drive.
+
+Use the restricted scope where feasible:
+
+https://www.googleapis.com/auth/drive.file
+
+The backup application should create and manage its own designated folders and files.
+
+Create:
+
+scripts/backup/google_drive_authorize.py
+
+This is a one-time setup utility.
+
+It must:
+
+1. Load the downloaded OAuth client configuration.
+2. Open the authorization browser flow locally.
+3. Request the appropriate Google Drive permission.
+4. Request offline access.
+5. Obtain a refresh token.
+6. Create the application's backup root folder.
+7. Obtain the root folder ID.
+8. Validate create, read and delete capabilities using a harmless test file.
+9. Explain how to configure credentials securely in GitHub Secrets.
+
+Do not perform interactive authorization inside scheduled GitHub Actions.
+
+Do not print refresh tokens or credentials into ordinary logs.
+
+Provide a secure method for transferring the authorization credentials into GitHub Secrets.
+
+### 12.2 Google Cloud Console setup documentation
+
+Create detailed documentation explaining:
+
+1. Create a Google Cloud project.
+2. Enable Google Drive API.
+3. Configure OAuth consent.
+4. Configure the application audience.
+5. Configure the required scopes.
+6. Configure production publishing status.
+7. Create Desktop OAuth client credentials.
+8. Download the OAuth client JSON.
+9. Run the local authorization script.
+10. Configure GitHub Actions secrets.
+11. Verify a test upload.
+12. Verify automatic access token refresh.
+
+For an external OAuth application, do not leave production backup authorization in Testing mode because refresh tokens for Drive permissions may expire after seven days.
+
+### 12.3 Automatic token refresh
+
+Use:
+
+- GOOGLE_CLIENT_ID
+- GOOGLE_CLIENT_SECRET
+- GOOGLE_REFRESH_TOKEN
+
+The worker must automatically obtain and refresh access tokens.
+
+If an access token expires:
+
+Refresh and continue.
+
+If the refresh token is revoked or invalid:
+
+- Mark authentication failure.
+- Send a critical administrator email.
+- Preserve previous verified backups.
+- Stop unnecessary authentication retries.
+- Document that administrator reauthorization is required.
+
+Do not pretend revoked authorization can always be recovered automatically.
+
+---
+
+## 13. Google Drive folder structure
+
+Create a dedicated private folder:
+
+```text
+My Drive/
+└── Sambar_And_Spicy_Backups/
+    ├── production/
+    │   ├── 2026/
+    │   │   ├── 12/
+    │   │   │   ├── backup_<uuid>.dump.age
+    │   │   │   ├── backup_<uuid>.json
+    │   │   │   ├── backup_<uuid>.dump.age
+    │   │   │   └── backup_<uuid>.json
+    │   └── 2027/
+    └── monitoring/
+        └── latest-success.json
+```
+
+Use Google Drive folder IDs rather than relying exclusively on folder names.
+
+Google Drive can contain multiple folders with the same name.
+
+Persist the root folder ID in GitHub Secrets or configuration.
+
+Use appProperties to identify files created by this backup application.
+
+Example application properties:
+
+```json
+{
+  "application": "sambar-spicy",
+  "environment": "production",
+  "backupId": "backup-uuid",
+  "databaseInstanceId": "database-instance-uuid",
+  "artifactType": "encrypted-dump"
+}
+```
+
+Ensure all folders and files remain private.
+
+Do not enable public sharing.
+
+Do not create public backup links.
+
+Do not modify unrelated personal Google Drive files.
+
+If the root folder has been moved but remains accessible by ID, continue using the existing folder.
+
+If the folder was deleted, alert the administrator and recreate it only when explicitly enabled by configuration.
+
+---
+
+## 14. Google Drive resumable upload implementation
+
+Use resumable uploads.
+
+Do not depend on a single HTTP request for transferring the entire encrypted backup file.
+
+Use a configurable chunk size, initially 8 MiB, aligned with Google Drive upload requirements.
+
+For each backup:
+
+1. Generate backup UUID.
+2. Obtain a pre-generated Google Drive file ID where supported.
+3. Persist the intended file ID and backup UUID in backup history.
+4. Initiate the resumable upload.
+5. Upload the encrypted file in chunks.
+6. Track confirmed upload progress.
+7. Resume interrupted uploads where possible.
+8. Retrieve the completed Google Drive file ID.
+9. Verify the remote file.
+
+Reference implementation approach:
+
+```python
+media = MediaFileUpload(
+    encrypted_file,
+    mimetype="application/octet-stream",
+    chunksize=8 * 1024 * 1024,
+    resumable=True
+)
+```
+
+Use the official Google Drive API client.
+
+Implement appropriate resumable session handling.
+
+Do not log resumable upload session URLs because they may contain sensitive authorization information.
+
+### 14.1 Duplicate upload prevention
+
+Google Drive filenames are not unique.
+
+Do not identify uploaded backups using filename alone.
+
+Use:
+
+- Backup UUID.
+- Database instance identifier.
+- Pre-generated Google Drive file ID.
+- Google Drive appProperties.
+- Remote file checksum.
+
+If an upload succeeds but the response is lost:
+
+Check the intended file ID and matching application properties before attempting another upload.
+
+If the file already exists and its checksum matches:
+
+Treat the upload as completed and continue verification.
+
+Do not upload another duplicate file.
+
+### 14.2 Interrupted upload handling
+
+If network connectivity is lost during upload:
+
+- Preserve the existing encrypted file during the current workflow.
+- Determine the last confirmed remote upload position.
+- Resume uploading where supported.
+- Do not regenerate the database dump unnecessarily.
+- If the upload session is invalid or expired, initiate a safe replacement session.
+- Preserve idempotency using the intended file ID.
+
+---
+
+## 15. Automatic retry mechanism
+
+Implement exponential backoff with random jitter.
+
+Default retry configuration:
+
+- Initial attempt: Immediately.
+- Retry 1: After approximately 30 seconds.
+- Retry 2: After approximately 60 seconds.
+- Retry 3: After approximately 120 seconds.
+- Retry 4: After approximately 240 seconds.
+
+Honor Retry-After headers where applicable.
+
+Use bounded connection timeouts, read timeouts and total execution deadlines.
+
+Do not exceed the GitHub workflow execution timeout.
+
+Retry transient errors such as:
+
+- Network timeouts.
+- Temporary DNS resolution failures.
+- Temporary Neon connectivity failures.
+- Google Drive rate limits.
+- HTTP 429.
+- HTTP 500.
+- HTTP 502.
+- HTTP 503.
+- HTTP 504.
+- Temporary email API failures.
+
+Handle HTTP 403 according to the actual Google API error reason.
+
+Some 403 responses are retryable rate limits.
+
+Others indicate insufficient permissions or exhausted storage and require intervention.
+
+Do not continuously retry permanent failures such as:
+
+- Invalid database credentials.
+- Revoked OAuth refresh token.
+- Invalid encryption public key.
+- Missing required configuration.
+- Unsupported PostgreSQL client version.
+- Persistent insufficient permissions.
+- Storage quota exhaustion.
+
+Send an actionable failure alert for these conditions.
+
+### 15.1 All upload retries failed
+
+If the database dump was generated successfully but every Google Drive upload retry failed:
+
+- Mark backup as FAILED_UPLOAD.
+- Keep the last successful backup version unchanged.
+- Keep the last successful backup timestamp unchanged.
+- Preserve all previous successful Google Drive backups.
+- Record the failure stage and sanitized error.
+- Increment consecutive failure count.
+- Set next_retry_at.
+- Send failure email.
+- Return a failed workflow result.
+
+The next scheduled execution must retry the required backup without waiting another 48 hours.
+
+GitHub runners use temporary local filesystems.
+
+If the previous runner no longer exists, generate a fresh consistent backup during the next execution.
+
+Do not assume the previous local encrypted file is still available.
+
+---
+
+## 16. Remote backup verification
+
+Never consider a backup successful immediately after receiving an upload-success response.
+
+Perform the following verification:
+
+1. Retrieve the Google Drive file by its ID.
+2. Confirm it exists.
+3. Confirm it is not trashed.
+4. Confirm its parent folder is correct.
+5. Confirm its application properties match.
+6. Confirm its encrypted file size matches the local file.
+7. Compare the remote SHA-256 checksum if available.
+8. Otherwise download or stream the remote encrypted file and calculate SHA-256.
+9. Compare local and remote SHA-256.
+10. Generate the backup manifest.
+11. Upload the manifest.
+12. Verify the manifest.
+13. Finalize successful backup status.
+
+Do not use ETag as a substitute for SHA-256.
+
+If remote verification fails:
+
+- Mark FAILED_VERIFICATION.
+- Do not update last_backup_version.
+- Retry the verification or upload where safe.
+- Quarantine or remove only the invalid application-created file when safe.
+- Send failure notification if retries are exhausted.
+
+---
+
+## 17. Backup manifest
+
+Every verified successful backup must have an associated JSON manifest.
+
+Example:
+
+```json
+{
+  "manifestVersion": 1,
+  "backupId": "backup-uuid",
+  "application": "Sambar And Spicy",
+  "environment": "production",
+  "databaseInstanceId": "database-instance-uuid",
+  "databaseType": "PostgreSQL",
+  "postgresVersion": "detected-server-version",
+  "snapshotVersion": 155,
+  "schemaFingerprint": "sha256-value",
+  "snapshotAt": "2026-12-02T00:30:00Z",
+  "completedAt": "2026-12-02T00:31:45Z",
+  "fileName": "backup_20261202_003000.dump.age",
+  "googleDriveFileId": "drive-file-id",
+  "fileSizeBytes": 5242880,
+  "sha256": "encrypted-file-sha256",
+  "compression": "postgres-custom",
+  "encryption": "age",
+  "encrypted": true,
+  "verificationStatus": "VERIFIED",
+  "status": "SUCCESS"
+}
+```
+
+The manifest must not contain:
+
+- Database passwords.
+- Connection strings.
+- OAuth refresh tokens.
+- Encryption private keys.
+- Customer records.
+- Billing details.
+- User passwords.
+
+Use the manifest for recovery, remote integrity checking and interrupted execution reconciliation.
+
+Protect manifests against unauthorized modification through restricted access.
+
+For stronger tamper protection, optionally implement manifest signing using separately managed signing credentials.
+
+---
+
+## 18. Backup history table
+
+Create a backup history table in backup_admin schema.
+
+Reference design:
+
+```sql
+CREATE TABLE backup_admin.backup_history (
+    backup_id UUID PRIMARY KEY,
+
+    database_instance_id UUID NOT NULL,
+
+    status VARCHAR(40) NOT NULL,
+
+    started_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    snapshot_at TIMESTAMPTZ,
+    completed_at TIMESTAMPTZ,
+
+    snapshot_version BIGINT,
+    schema_fingerprint VARCHAR(64),
+
+    file_name TEXT,
+    drive_file_id TEXT,
+    drive_manifest_id TEXT,
+    drive_folder_id TEXT,
+
+    file_size_bytes BIGINT,
+    sha256_checksum VARCHAR(64),
+
+    dump_attempt_count INTEGER NOT NULL DEFAULT 0,
+    upload_attempt_count INTEGER NOT NULL DEFAULT 0,
+
+    error_stage VARCHAR(50),
+    error_code VARCHAR(100),
+    error_message TEXT,
+
+    email_status VARCHAR(30) NOT NULL DEFAULT 'PENDING',
+
+    workflow_run_id TEXT
+);
+```
+
+Add appropriate indexes and status constraints.
+
+Track backup statuses:
+
+- STARTED
+- SNAPSHOT_CREATED
+- DUMP_CREATED
+- DUMP_VALIDATED
+- ENCRYPTED
+- UPLOADING
+- UPLOADED
+- VERIFYING
+- VERIFIED
+- SUCCESS
+- FAILED_CONNECTION
+- FAILED_DUMP
+- FAILED_VALIDATION
+- FAILED_ENCRYPTION
+- FAILED_AUTHENTICATION
+- FAILED_UPLOAD
+- FAILED_VERIFICATION
+- FAILED_FINALIZATION
+- PENDING_RETRY
+- INTERRUPTED
+- DELETED_BY_RETENTION
+
+Keep skipped scheduler executions in concise logs or bounded monitoring history.
+
+Do not create unlimited database records for every routine no-change check.
+
+---
+
+## 19. Durable backup finalization
+
+Backup completion must be logically atomic and recoverable.
+
+Because PostgreSQL and Google Drive are separate systems, a single database transaction cannot atomically commit both systems.
+
+Implement recoverable staged finalization.
+
+The required order is:
+
+1. Generate consistent backup.
+2. Encrypt backup.
+3. Upload encrypted backup.
+4. Verify remote checksum.
+5. Upload and verify manifest.
+6. Start PostgreSQL finalization transaction.
+7. Update backup history.
+8. Update successful backup state using captured snapshot version.
+9. Insert success notification into the email outbox.
+10. Commit transaction.
+
+Do not send a success email before successful durable finalization.
+
+If finalization fails after remote upload:
+
+The remote backup may still be valid.
+
+During the next scheduled execution:
+
+- Find the existing backup using backup UUID and Drive file ID.
+- Verify its manifest.
+- Verify its encrypted file.
+- Verify the database instance identifier.
+- Validate its captured snapshot version.
+- Complete missing database finalization when safe.
+
+Do not incorrectly mark a backup from an old or replaced database instance as current.
+
+Do not decrease the last successfully protected version due to reconciliation of an older backup.
+
+If reconciliation cannot safely establish correctness, generate a new baseline backup and preserve the previous verified file.
+
+---
+
+## 20. Email notification system
+
+Use Resend HTTPS email API.
+
+Do not depend on the existing Render application or SMTP connection.
+
+The email system must operate independently of Google Drive.
+
+Configure a verified sending domain and administrator email.
+
+### 20.1 Successful backup email
+
+Subject:
+
+[SUCCESS] Sambar & Spicy - Database Backup Completed
+
+Body:
+
+Dear Administrator,
+
+The automatic production database backup has completed successfully.
+
+Application: Sambar & Spicy
+
+Environment: Production
+
+Database: Neon PostgreSQL
+
+Backup ID: Generated backup UUID
+
+Backup Date: Actual backup date and time in IST
+
+Database Snapshot Time: Actual snapshot time
+
+Database Version: Captured version
+
+Backup Size: Actual encrypted file size
+
+Storage: Google Drive
+
+Backup Folder: Sambar_And_Spicy_Backups
+
+Encryption: Enabled
+
+Checksum Verification: Passed
+
+Backup Status: SUCCESS
+
+The database backup has been securely uploaded and verified.
+
+Regards,
+
+Sambar & Spicy Automatic Backup System
+
+### 20.2 Failed backup email
+
+Subject:
+
+[FAILED] Sambar & Spicy - Database Backup Failed
+
+Body:
+
+Dear Administrator,
+
+The automatic production database backup could not be completed.
+
+Application: Sambar & Spicy
+
+Environment: Production
+
+Failure Time: Actual date and time in IST
+
+Backup ID: Backup UUID if available
+
+Failure Stage: Actual failed processing stage
+
+Error: Sanitized error message
+
+Attempts: Actual retry count
+
+Last Successful Backup: Previous verified backup date
+
+Previous Backup Status: Available, unavailable or unknown
+
+Consecutive Failures: Actual failure count
+
+Next Expected Retry: Scheduled retry date and time
+
+Administrator Action Required: Yes or No
+
+The system will automatically retry eligible temporary failures.
+
+Please investigate any configuration, credential or storage issue requiring administrator action.
+
+Regards,
+
+Sambar & Spicy Automatic Backup System
+
+### 20.3 Recovery email
+
+Subject:
+
+[RECOVERED] Sambar & Spicy - Database Backup Restored to Healthy Status
+
+Send this notification after a previous backup failure has been resolved and a new verified backup succeeds.
+
+Include:
+
+- Previous failure reason.
+- Previous failure date.
+- Number of failed attempts.
+- Recovery date.
+- Successful backup identifier.
+- Backup verification result.
+
+Combine success and recovery details in one email when appropriate to avoid duplicate notifications.
+
+### 20.4 Notification rules
+
+Send emails for:
+
+- Initial successful backup.
+- Regular successful backup.
+- Fatal backup failure.
+- Failure after exhausting retries.
+- Recovery from previous failure.
+- Google OAuth refresh token revocation.
+- Google Drive storage warning.
+- Critical storage exhaustion.
+- Missing or corrupted backup.
+- Repeated backup failures.
+- Missed backup schedules.
+- Failed recovery validation.
+
+Do not send regular emails when:
+
+- No database changes exist.
+- Café is closed.
+- Backup is not yet due.
+- Another healthy backup worker is already running.
+
+Temporary retry attempts should normally be logged rather than generating an email for every failed HTTP request.
+
+---
+
+## 21. Email failure handling
+
+Backup status and notification status must be independent.
+
+Example:
+
+Google Drive upload: SUCCESS
+
+Remote checksum verification: SUCCESS
+
+Database backup finalization: SUCCESS
+
+Email API: FAILED
+
+The final state must be:
+
+Backup status = SUCCESS
+
+Email status = PENDING_RETRY
+
+Do not create another database backup only because email failed.
+
+Create a persistent notification outbox.
+
+Suggested fields:
+
+- notification_id
+- event_key
+- backup_id
+- notification_type
+- recipient
+- subject
+- payload
+- status
+- attempt_count
+- created_at
+- last_attempt_at
+- next_retry_at
+- sent_at
+- provider_message_id
+- last_error
+
+Add a unique constraint on event_key.
+
+Use a stable idempotency key:
+
+backup_uuid + notification_type
+
+Retry pending notifications during subsequent workflow executions, even when no database changes exist.
+
+Use the email provider's idempotency support where available.
+
+Document the limits of provider-side deduplication. Exactly-once email delivery cannot be guaranteed across every possible network failure.
+
+An email accepted by the provider is not necessarily delivered to the recipient's inbox.
+
+Where practical, monitor delivery failures separately.
+
+### 21.1 Neon unavailable
+
+If Neon is unavailable, the normal notification outbox may also be unavailable.
+
+In this case:
+
+- Attempt a direct failure notification through Resend.
+- Include a stable incident identifier.
+- Record sanitized workflow logs.
+- Signal the independent monitoring service.
+- Do not claim the failure was recorded in PostgreSQL if it was not.
+
+### 21.2 Email provider completely unavailable
+
+If Resend itself is unavailable:
+
+- Preserve pending notification information where possible.
+- Retry during future executions.
+- Signal an independent monitoring service configured with its own notification channel.
+
+No system can guarantee email delivery if all notification providers are unavailable simultaneously.
+
+---
+
+## 22. Google Drive storage management
+
+Monitor available Google Drive storage.
+
+Use appropriate Google Drive API quota information.
+
+A personal Google account may share its storage allowance with Gmail and Google Photos.
+
+Do not assume all storage is available for backups.
+
+Before uploading:
+
+- Determine encrypted backup file size.
+- Check available storage when the API provides sufficient information.
+- Allow a configurable safety margin.
+- Identify storage quota failures.
+
+Warning threshold:
+
+80% storage utilization.
+
+Critical threshold:
+
+95% storage utilization.
+
+Send deduplicated alerts.
+
+Do not send the same storage warning every six hours unnecessarily.
+
+### 22.1 Storage full
+
+When storage is insufficient:
+
+1. Identify existing application-created verified backups.
+2. Apply the configured safe retention policy.
+3. Determine whether eligible old backups can be removed.
+4. Never delete unrelated Google Drive files.
+5. Never delete the last verified backup.
+6. Never reduce retained backups below the configured minimum merely to force a new upload.
+7. Retry uploading if sufficient capacity becomes available.
+8. If storage remains insufficient, send a critical notification.
+
+Do not silently delete protected backups.
+
+---
+
+## 23. Automatic backup retention
+
+Implement configurable retention.
+
+Default policy:
+
+- Retain all verified successful backups from the previous 30 days.
+- Retain one verified backup per month for the previous six months.
+- Retain at least the latest five verified successful backups when available.
+- Always preserve the latest verified successful backup.
+
+Preserve the union of all retention rules.
+
+Example:
+
+If the café remains closed for three months and no new backups are created, do not delete the only available verified backup because it is older than 30 days.
+
+Normal retention cleanup should occur only after sufficient verified remote backups have been established.
+
+For every candidate file:
+
+- Confirm it belongs to the application.
+- Confirm the expected environment.
+- Confirm the expected folder or managed folder hierarchy.
+- Confirm backup UUID.
+- Confirm application metadata.
+- Confirm it is eligible for deletion.
+- Confirm it is not protected by another retention rule.
+
+Manage the encrypted file and its associated manifest consistently.
+
+Google Drive Trash may continue consuming storage.
+
+Do not empty the user's entire Trash.
+
+Permanent deletion must be limited to explicitly identified application-created backup files and must be configurable.
+
+If permanent deletion is disabled, document that moving files to Trash may not immediately free storage.
+
+Implement a retention dry-run mode for initial testing.
+
+---
+
+## 24. Unexpected crash and interrupted execution handling
+
+Handle the situation where the GitHub Actions runner is terminated unexpectedly.
+
+Possible stages:
+
+- Before connecting to Neon.
+- After creating backup history.
+- During pg_dump.
+- During encryption.
+- During upload.
+- After upload but before receiving the response.
+- During checksum verification.
+- After manifest upload.
+- During database finalization.
+- After success finalization but before email.
+
+At the beginning of every scheduled execution:
+
+1. Identify stale incomplete backup history records.
+2. Determine whether an existing backup worker is still active.
+3. Acquire the exclusive backup lock.
+4. Check for remote Google Drive files.
+5. Verify available manifests.
+6. Reconcile completed uploads where possible.
+7. Mark genuinely abandoned executions as INTERRUPTED.
+8. Retry incomplete required operations safely.
+
+Never assume that a crashed runner can preserve local files.
+
+Do not delete completed remote backups simply because a workflow failed before updating its status.
+
+---
+
+## 25. Independent scheduler monitoring
+
+Implement independent dead-man monitoring using Healthchecks.io or an equivalent service.
+
+Configuration:
+
+Expected interval: 6 hours.
+
+Grace period: Initially 2 hours.
+
+Monitor:
+
+- Scheduler execution.
+- Successful backup.
+- Healthy no-change checks.
+- Healthy not-due checks.
+- Failed workflow execution.
+- Missing scheduled runs.
+
+Send a start signal when execution begins where supported.
+
+Send a success heartbeat for:
+
+- SUCCESS.
+- SKIPPED_NO_CHANGES.
+- SKIPPED_NOT_DUE.
+
+Send a failure signal for actual unhealthy executions.
+
+A café closure must not be treated as a failed backup merely because no new backup file has been created.
+
+If GitHub Actions stops running completely, the independent service must detect the missing heartbeat and notify the administrator.
+
+Handle:
+
+- GitHub Actions usage quota exhaustion.
+- Disabled workflows.
+- Missing scheduled execution.
+- Runner unavailable.
+- Repository configuration issues.
+- Unexpected scheduler shutdown.
+
+Also monitor how long meaningful business changes remain unprotected.
+
+Do not simply alert because the last successful backup is old when the database has not changed.
+
+---
+
+## 26. Security requirements
+
+Implement production-grade security.
+
+### Database security
+
+- Use a dedicated least-privilege Neon backup account.
+- Grant required read permissions for application tables.
+- Grant only necessary backup metadata permissions.
+- Handle newly created tables through appropriate default privileges or migration grants.
+- Verify row-level security does not silently exclude required backup data.
+- Require encrypted database connections.
+- Do not use unrestricted administrative privileges unnecessarily.
+
+### Google Drive security
+
+- Use restricted OAuth scope.
+- Keep backup folders private.
+- Never generate public sharing links.
+- Store credentials securely.
+- Restrict managed files to the designated backup directory.
+
+### Encryption security
+
+- Use age authenticated public-key encryption.
+- Keep private recovery keys separately secured.
+- Never store private keys in Git.
+- Never expose private keys in normal backup workflows.
+
+### GitHub security
+
+- Use GitHub Actions Secrets.
+- Use minimal workflow permissions.
+- Pin reviewed action dependencies.
+- Protect production workflow changes.
+- Prevent untrusted pull requests from accessing secrets.
+- Do not allow unreviewed third-party scripts to access production credentials.
+
+### Logging security
+
+Never log:
+
+- Database passwords.
+- Full database connection URLs.
+- OAuth refresh tokens.
+- Authorization headers.
+- Resend API keys.
+- Encryption private keys.
+- Customer data.
+- Sensitive bill details.
+- Resumable upload authorization URLs.
+
+Sanitize exceptions before including them in logs or emails.
+
+### Application security
+
+Do not create public backup management APIs.
+
+Do not introduce unnecessary Spring Boot backup endpoints.
+
+Do not permit unauthenticated backup triggering.
+
+Do not expose backup files through the existing backend.
+
+---
+
+## 27. Backup recovery and disaster recovery
+
+Create a complete documented database restore process.
+
+Backup files must remain recoverable even if:
+
+- Production Neon database is deleted.
+- Render application is deleted.
+- Existing backup metadata tables are unavailable.
+- GitHub Actions history is lost.
+
+Google Drive encrypted backups and manifests must provide sufficient independent recovery information.
+
+Recovery must not depend exclusively on the original Neon backup history tables.
+
+### 27.1 Recovery steps
+
+1. List available verified Google Drive backup manifests.
+2. Select the required backup.
+3. Download the encrypted database archive.
+4. Download the associated manifest.
+5. Validate encrypted file SHA-256.
+6. Decrypt using the separately secured private key.
+7. Validate the PostgreSQL archive.
+8. Create a new isolated recovery database.
+9. Restore required PostgreSQL extensions and prerequisites.
+10. Restore database objects and business data.
+11. Validate database constraints.
+12. Verify sequences and billing counters.
+13. Reinitialize operational backup metadata.
+14. Assign a new database instance identifier.
+15. Force a new baseline backup.
+16. Test the Spring Boot application using the restored database.
+17. Switch production connection only after administrator approval.
+
+Reference decryption:
+
+```bash
+age --decrypt \
+  --identity "$RECOVERY_PRIVATE_KEY_FILE" \
+  --output restored.dump \
+  backup.dump.age
+```
+
+Reference restoration:
+
+```bash
+pg_restore \
+  --dbname="$RECOVERY_DATABASE_URL" \
+  --no-owner \
+  --no-acl \
+  --exit-on-error \
+  --single-transaction \
+  restored.dump
+```
+
+Do not automatically restore over the production database.
+
+Require explicit validation that the recovery database differs from the production database.
+
+Add safeguards against accidentally targeting production.
+
+### 27.2 Restore validation
+
+Validate:
+
+- User accounts.
+- Roles and permissions.
+- Menu categories.
+- Menu items.
+- Bills.
+- Bill items.
+- Bill payments.
+- Inventory.
+- Stock movements.
+- Stock purchases.
+- Operating expenses.
+- Views.
+- Reports.
+- Foreign key constraints.
+- Sequences.
+- Flyway history.
+- Application startup.
+
+Test restore operations periodically.
+
+Prefer a temporary isolated PostgreSQL environment to avoid production risk.
+
+If automated restore testing requires the private decryption key, use a separately secured recovery workflow or recovery environment.
+
+Do not expose the private key to the normal backup worker.
+
+### 27.3 External services
+
+PostgreSQL backup does not automatically back up:
+
+- Actual ImageKit image files.
+- Redis data stored outside PostgreSQL.
+- Render environment variables.
+- Google Cloud credentials.
+- Neon project configuration.
+- GitHub repository configuration.
+
+Document separate recovery procedures for these components.
+
+---
+
+## 28. Project folder structure
+
+Create the following organized project structure.
+
+```text
+Sambar_And_Spicy_BACKEND/
+│
+├── .github/
+│   └── workflows/
+│       ├── neon-database-backup.yml
+│       └── backup-restore-validation.yml
+│
+├── scripts/
+│   └── backup/
+│       ├── backup_runner.py
+│       ├── config.py
+│       ├── database.py
+│       ├── change_detector.py
+│       ├── decision_engine.py
+│       ├── dump_manager.py
+│       ├── encryption_manager.py
+│       ├── google_drive_authorize.py
+│       ├── google_drive_manager.py
+│       ├── verification_manager.py
+│       ├── manifest_manager.py
+│       ├── retry_manager.py
+│       ├── reconciliation_manager.py
+│       ├── email_manager.py
+│       ├── retention_manager.py
+│       ├── recovery_manager.py
+│       ├── monitoring.py
+│       ├── requirements.txt
+│       ├── setup.sh
+│       ├── cleanup.sh
+│       ├── restore.sh
+│       └── tests/
+│
+├── docs/
+│   ├── BACKUP_SETUP.md
+│   ├── BACKUP_ARCHITECTURE.md
+│   ├── GOOGLE_DRIVE_SETUP.md
+│   ├── BACKUP_RECOVERY.md
+│   ├── BACKUP_TROUBLESHOOTING.md
+│   └── BACKUP_TEST_CASES.md
+│
+├── src/
+│   └── main/
+│       └── resources/
+│           └── db/
+│               └── migration/
+│                   └── V10__add_database_backup_tracking.sql
+│
+├── Dockerfile
+├── pom.xml
+├── .gitignore
+└── .dockerignore
+```
+
+This is a suggested structure.
+
+Avoid creating unnecessary modules if the same functionality can be implemented cleanly using fewer files.
+
+Prioritize maintainability and simplicity for a small restaurant application.
+
+---
+
+## 29. GitHub Actions secrets and variables
+
+Configure sensitive values using GitHub Secrets.
+
+Required secrets:
+
+```text
+NEON_DIRECT_URL
+
+GOOGLE_CLIENT_ID
+GOOGLE_CLIENT_SECRET
+GOOGLE_REFRESH_TOKEN
+GOOGLE_DRIVE_FOLDER_ID
+
+BACKUP_AGE_RECIPIENT
+
+RESEND_API_KEY
+BACKUP_EMAIL_FROM
+BACKUP_EMAIL_TO
+
+HEALTHCHECK_PING_URL
+```
+
+The public encryption recipient and non-sensitive identifiers may be stored as GitHub Variables if appropriate.
+
+Configure the following GitHub Variables:
+
+```text
+BACKUP_ENABLED=true
+BACKUP_ENVIRONMENT=production
+BACKUP_INTERVAL_HOURS=48
+BACKUP_CHECK_INTERVAL_HOURS=6
+BACKUP_TIMEZONE=Asia/Kolkata
+BACKUP_RETENTION_DAYS=30
+BACKUP_MONTHLY_RETENTION=6
+BACKUP_MINIMUM_KEEP=5
+BACKUP_MAX_RETRIES=4
+BACKUP_STORAGE_WARNING_PERCENT=80
+BACKUP_STORAGE_CRITICAL_PERCENT=95
+BACKUP_STALE_CHANGE_HOURS=60
+BACKUP_UPLOAD_CHUNK_MB=8
+BACKUP_PERMANENT_DELETE=false
+BACKUP_LOG_LEVEL=INFO
+```
+
+Provide a configuration example containing placeholders only.
+
+Do not commit actual secrets.
+
+Validate all required configuration during startup.
+
+If configuration is missing:
+
+Return a clear configuration failure.
+
+Never continue using insecure defaults.
+
+---
+
+## 30. GitHub Actions workflow implementation
+
+Implement a working workflow based on the following reference.
+
+```yaml
+name: Neon PostgreSQL Automatic Backup
+
+on:
+  schedule:
+    - cron: '30 0,6,12,18 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sambar-spicy-production-backup
+  cancel-in-progress: false
+
+jobs:
+  database-backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    env:
+      TZ: Asia/Kolkata
+      BACKUP_INTERVAL_HOURS: "48"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup backup dependencies
+        run: bash scripts/backup/setup.sh
+
+      - name: Execute backup worker
+        run: python scripts/backup/backup_runner.py
+        env:
+          NEON_DIRECT_URL: ${{ secrets.NEON_DIRECT_URL }}
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+          GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
+          BACKUP_AGE_RECIPIENT: ${{ secrets.BACKUP_AGE_RECIPIENT }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          BACKUP_EMAIL_FROM: ${{ secrets.BACKUP_EMAIL_FROM }}
+          BACKUP_EMAIL_TO: ${{ secrets.BACKUP_EMAIL_TO }}
+          HEALTHCHECK_PING_URL: ${{ secrets.HEALTHCHECK_PING_URL }}
+
+      - name: Cleanup temporary files
+        if: always()
+        run: bash scripts/backup/cleanup.sh
+```
+
+This is a reference workflow, not the final implementation.
+
+Antigravity must:
+
+- Select current compatible tool versions.
+- Pin reviewed action revisions.
+- Configure Python explicitly.
+- Install PostgreSQL client tools.
+- Install age encryption.
+- Load configurable GitHub Variables.
+- Validate required secrets.
+- Handle failures before backup_runner.py starts.
+- Ensure independent monitoring detects setup failures.
+- Produce sanitized workflow summaries.
+- Set appropriate workflow exit codes.
+- Avoid unnecessarily increasing GitHub Actions runtime.
+
+A no-change skip must be considered a successful healthy workflow.
+
+A required backup that failed must produce an unhealthy workflow result.
+
+---
+
+## 31. Logging and observability
+
+Implement structured logging.
+
+Suggested log format:
+
+```json
+{
+  "timestamp": "2026-12-02T00:30:00Z",
+  "level": "INFO",
+  "application": "sambar-spicy-backup",
+  "environment": "production",
+  "backupId": "backup-uuid",
+  "stage": "CHANGE_DETECTION",
+  "decision": "SKIPPED_NO_CHANGES",
+  "currentVersion": 155,
+  "lastBackupVersion": 155
+}
+```
+
+Log important processing stages:
+
+- Scheduler started.
+- Configuration validated.
+- Database connection established.
+- Advisory lock acquired.
+- Change detection completed.
+- Backup decision.
+- Snapshot exported.
+- Dump completed.
+- Encryption completed.
+- Upload started.
+- Upload retry.
+- Remote verification completed.
+- Backup finalized.
+- Email notification status.
+- Retention result.
+- Monitoring result.
+- Temporary cleanup result.
+
+Record processing durations and file sizes.
+
+Do not log business records or credentials.
+
+Make failure logs sufficiently detailed for troubleshooting without exposing sensitive information.
+
+---
+
+## 32. Required test scenarios
+
+Implement unit tests, integration tests and failure simulation tests.
+
+Use an isolated real PostgreSQL database for PostgreSQL-specific tests.
+
+Do not rely only on H2.
+
+### Business change detection tests
+
+1. First backup with no previous successful backup.
+2. Database unchanged.
+3. Café closed for one day.
+4. Café closed for ten days.
+5. Café closed for several months.
+6. Café reopened after prolonged closure.
+7. New bill generated.
+8. Existing bill updated.
+9. Bill cancelled.
+10. Bill deleted.
+11. Bill payment inserted.
+12. Inventory updated.
+13. Stock purchase inserted.
+14. Expense added.
+15. Business transaction rolled back.
+16. User password changed.
+17. Only login timestamp updated.
+18. Refresh token updated.
+19. No-op SQL update.
+20. Zero-row update.
+21. Database schema migration.
+22. Newly added business table.
+
+### Backup execution tests
+
+23. Successful initial dump.
+24. PostgreSQL connection failure.
+25. PostgreSQL client incompatibility.
+26. pg_dump failure.
+27. Empty dump.
+28. Corrupted dump.
+29. Encryption failure.
+30. Concurrent billing during backup.
+31. Concurrent inventory modifications.
+32. Concurrent backup jobs.
+33. Advisory lock connection loss.
+34. Schema migration during backup.
+35. Runner timeout.
+36. Unexpected runner shutdown.
+
+### Google Drive tests
+
+37. Successful upload.
+38. Access token expired.
+39. Automatic access token refresh.
+40. Refresh token revoked.
+41. Incorrect folder ID.
+42. Folder moved.
+43. Folder deleted.
+44. Insufficient permissions.
+45. Network disconnected during upload.
+46. Resumable upload interrupted.
+47. Resumable session expired.
+48. HTTP 429 rate limit.
+49. Temporary HTTP 503 error.
+50. Storage quota exceeded.
+51. Upload response lost after success.
+52. Duplicate filename.
+53. Duplicate backup UUID reconciliation.
+54. Incorrect remote file size.
+55. Remote checksum mismatch.
+56. Remote backup deleted manually.
+57. Manifest upload failure.
+58. Remote upload succeeded but database finalization failed.
+
+### Email tests
+
+59. Success notification accepted.
+60. Failure notification accepted.
+61. Recovery notification accepted.
+62. Resend API unavailable.
+63. Invalid Resend API key.
+64. Email failure after backup success.
+65. Notification response lost.
+66. Duplicate notification prevention.
+67. Notification retry after no-change backup check.
+68. Neon unavailable during failure notification.
+
+### Retention tests
+
+69. Backups older than 30 days.
+70. Monthly retention selection.
+71. Minimum five backups preserved.
+72. Latest backup never deleted.
+73. Prolonged café closure.
+74. Unrelated Google Drive files preserved.
+75. Incorrect application metadata.
+76. Storage full with no safe deletion candidates.
+77. Permanent deletion disabled.
+78. Retention execution interrupted.
+
+### Recovery tests
+
+79. Download encrypted backup.
+80. Checksum verification.
+81. Successful decryption.
+82. Incorrect private key.
+83. Corrupted backup.
+84. Restore into isolated database.
+85. Restore fails safely.
+86. Production restore protection.
+87. Restore business records.
+88. Restore views and constraints.
+89. Restore sequence values.
+90. Reinitialize backup metadata.
+91. Spring Boot startup using restored database.
+92. First baseline backup after database restoration.
+
+### Monitoring tests
+
+93. Healthy no-change check.
+94. Healthy not-due check.
+95. Successful backup heartbeat.
+96. Failed backup monitoring signal.
+97. Missed scheduler execution.
+98. Pending business changes exceed threshold.
+99. Long café closure without false backup alerts.
+100. GitHub Actions dependency setup failure.
+
+Use mocks for external API failure scenarios where appropriate.
+
+Run the actual tests and report actual results.
+
+Do not claim tests passed if they were not executed.
+
+Never perform destructive tests against my production Neon database or personal Google Drive files.
+
+---
+
+## 33. Performance and cost requirements
+
+My project is a small café application.
+
+The backup implementation must be practical and lightweight.
+
+Target additional monthly cost: ₹0 wherever possible.
+
+Use available free allowances from:
+
+- GitHub Actions.
+- Google Drive.
+- Existing Neon plan.
+- Resend.
+- Independent monitoring provider.
+
+Do not assume provider limits are unlimited.
+
+Document:
+
+- GitHub Actions execution minutes.
+- Average scheduler check duration.
+- Average backup execution duration.
+- Neon compute usage caused by scheduler connections.
+- Neon data transfer caused by backups.
+- Google Drive storage utilization.
+- Email API usage.
+
+Every scheduled Neon connection may wake suspended database compute.
+
+Optimize no-change checks so they finish quickly.
+
+Avoid downloading complete historical backup files during every routine check.
+
+Use lightweight metadata validation for routine checks and configurable periodic full integrity verification.
+
+Do not unnecessarily increase Render CPU or RAM usage.
+
+Avoid modifying the existing Docker image to include backup dependencies.
+
+Do not introduce Kubernetes, Kafka, additional Redis queues or paid infrastructure for this small backup system.
+
+---
+
+## 34. Deployment and one-time setup documentation
+
+Provide step-by-step setup instructions for the following:
+
+Phase 1: Database configuration
+
+- Create dedicated Neon backup role.
+- Configure required permissions.
+- Obtain direct PostgreSQL connection details.
+- Deploy new Flyway migration.
+- Validate business change tracking.
+
+Phase 2: Google Drive configuration
+
+- Create Google Cloud project.
+- Enable Drive API.
+- Configure OAuth.
+- Create Desktop client.
+- Run one-time authorization.
+- Create backup root folder.
+- Verify automatic token refresh.
+
+Phase 3: Encryption configuration
+
+- Generate age encryption key pair.
+- Store public encryption recipient in configuration.
+- Store private recovery key securely offline.
+- Validate encryption and decryption.
+
+Phase 4: Email configuration
+
+- Create Resend account.
+- Configure verified sending domain.
+- Generate API credentials.
+- Configure administrator email.
+- Send test success and failure notifications.
+
+Phase 5: GitHub configuration
+
+- Configure private repository.
+- Configure Actions Secrets.
+- Configure Actions Variables.
+- Deploy scheduled workflow.
+- Configure appropriate repository permissions.
+
+Phase 6: Monitoring configuration
+
+- Configure independent monitoring check.
+- Configure six-hour expected interval.
+- Configure grace period.
+- Configure administrator alerts.
+
+Phase 7: Validation
+
+- Generate initial backup.
+- Verify Google Drive file and manifest.
+- Verify email notification.
+- Run no-change check.
+- Simulate upload failure safely.
+- Verify automatic retry behavior.
+- Restore into isolated PostgreSQL.
+- Validate Spring Boot startup.
+
+After the one-time setup, recurring backup operations must not require manual triggering.
+
+---
+
+## 35. Final acceptance criteria
+
+The implementation is complete only when the following requirements are satisfied:
+
+1. The first database backup is generated automatically.
+
+2. Database backups are stored in my personal Google Drive.
+
+3. All uploaded database dumps are encrypted.
+
+4. New backups are generated only when meaningful changes exist and the configured interval is completed, except for initial, recovery and retry operations.
+
+5. No unnecessary duplicate backups are generated during café closure.
+
+6. The backup system operates when Render is asleep.
+
+7. Concurrent billing operations do not cause data loss or inconsistent backup version tracking.
+
+8. Google Drive uploads are resumable and retry-safe.
+
+9. Upload failures do not overwrite or invalidate existing successful backups.
+
+10. Remote files are verified using cryptographic checksums.
+
+11. Successful backup state is updated only after remote verification and durable finalization.
+
+12. Success emails are sent after completed backups.
+
+13. Failure emails are sent after fatal failures or exhausted retries.
+
+14. Email failures do not trigger duplicate database backups.
+
+15. Previous failed required backups are retried without waiting another 48 hours.
+
+16. Backup retention preserves the required recovery history.
+
+17. Unrelated personal Google Drive files are never modified or deleted.
+
+18. Independent monitoring detects missing scheduler executions.
+
+19. Database recovery is possible even if the original Neon database is unavailable.
+
+20. Existing Spring Boot functionality remains unchanged.
+
+21. Security credentials and private keys are not exposed.
+
+22. Recovery tests are performed in an isolated database.
+
+23. Setup instructions are complete and understandable.
+
+24. Operational limitations, free-tier quotas and administrator intervention requirements are documented.
+
+---
+
+## 36. Final implementation response required from Antigravity
+
+After completing implementation, provide a final report containing:
+
+- Existing architecture analysis.
+- Implementation architecture.
+- List of created files.
+- List of modified existing files.
+- New Flyway migration details.
+- Actual tracked business tables.
+- Backup decision logic.
+- Google Drive authentication implementation.
+- Google Drive upload implementation.
+- Retry and failure handling.
+- Email notification implementation.
+- Retention implementation.
+- Security protections.
+- Recovery process.
+- Test execution results.
+- Failed or skipped tests and reasons.
+- Required GitHub Secrets.
+- Required GitHub Variables.
+- One-time Google Cloud setup instructions.
+- One-time Neon setup instructions.
+- One-time Resend setup instructions.
+- Independent monitoring configuration.
+- Remaining manual setup requirements.
+- Known limitations.
+- Estimated resource usage.
+- Expected monthly cost.
+
+Do not provide only partial sample code.
+
+Implement the actual solution inside the existing project.
+
+Do not pretend external accounts, credentials, production deployment or integration tests are configured when they are not.
+
+The final result must be a secure, low-cost, fully automatic, change-aware and failure-tolerant Neon PostgreSQL backup system for my Sambar & Spicy café application, storing encrypted backups inside Google Drive and sending success, failure and recovery email notifications.
+
+Do not require any manual trigger for recurring backup operations.

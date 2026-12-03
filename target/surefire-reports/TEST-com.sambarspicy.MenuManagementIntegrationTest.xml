@@ -1,0 +1,2467 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="com.sambarspicy.MenuManagementIntegrationTest" time="1.066" tests="14" errors="0" skipped="0" failures="0">
+  <properties>
+    <property name="java.specification.version" value="21"/>
+    <property name="sun.cpu.isalist" value="amd64"/>
+    <property name="sun.jnu.encoding" value="UTF-8"/>
+    <property name="java.class.path" value="D:\TDS WORKS\Sambar &amp; Spicy\Sambar_And_Spicy_BACKEND\target\test-classes;D:\TDS WORKS\Sambar &amp; Spicy\Sambar_And_Spicy_BACKEND\target\classes;C:\Users\sayan\.m2\repository\org\springframework\boot\spring-boot-starter-web\3.3.5\spring-boot-starter-web-3.3.5.jar;C:\Users\sayan\.m2\repository\org\springframework\boot\spring-boot-starter\3.3.5\spring-boot-starter-3.3.5.jar;C:\Users\sayan\.m2\repository\org\springframework\boot\spring-boot\3.3.5\spring-boot-3.3.5.jar;C:\Users\sayan\.m2\repository\org\springframework\boot\spring-boot-autoconfigure\3.3.5\spring-boot-autoconfigure-3.3.5.jar;C:\Users\sayan\.m2\repository\org\springframework\boot\spring-boot-starter-logging\3.3.5\spring-boot-starter-logging-3.3.5.jar;C:\Users\sayan\.m2\repository\ch\qos\logback\logback-classic\1.5.11\logback-classic-1.5.11.jar;C:\Users\sayan\.m2\repository\ch\qos\logback\logback-core\1.5.11\logback-core-1.5.11.jar;C:\Users\sayan\.m2\repository\org\apache\logging\log4j\log4j-to-slf4j\2.23.1\log4j-to-slf4j-2.23.1.jar;C:\Users\sayan\.m2\repository\org\apache\logging\log4j\log4j-api\2.23.1\log4j-api-2.23.1.jar;C:\Users\sayan\.m2\repository\org\slf4j\jul-to-slf4j\2.0.16\jul-to-slf4j-2.0.16.jar;C:\Users\sayan\.m2\repository\jakarta\annotation\jakarta.annotation-api\2.1.1\jakarta.annotation-api-2.1.1.jar;C:\Users\sayan\.m2\repository\org\yaml\snakeyaml\2.2\snakeyaml-2.2.jar;C:\Users\sayan\.m2\repository\org\springframework\boot\spring-boot-starter-json\3.3.5\spring-boot-starter-json-3.3.5.jar;C:\Users\sayan\.m2\repository\com\fasterxml\jackson\datatype\jackson-datatype-jdk8\2.17.2\jackson-datatype-jdk8-2.17.2.jar;C:\Users\sayan\.m2\repository\com\fasterxml\jackson\datatype\jackson-datatype-jsr310\2.17.2\jackson-datatype-jsr310-2.17.2.jar;C:\Users\sayan\.m2\repository\com\fasterxml\jackson\module\jackson-module-parameter-names\2.17.2\jackson-module-parameter-names-2.17.2.jar;C:\Users\sayan\.m2\repository\org\springframework\boot\spring-boot-starter-tomcat\3.3.5\spring-boot-starter-tomcat-3.3.5.jar;C:\Users\sayan\.m2\repository\org\apache\tomcat\embed\tomcat-embed-core\10.1.31\tomcat-embed-core-10.1.31.jar;C:\Users\sayan\.m2\repository\org\apache\tomcat\embed\tomcat-embed-websocket\10.1.31\tomcat-embed-websocket-10.1.31.jar;C:\Users\sayan\.m2\repository\org\springframework\spring-web\6.1.14\spring-web-6.1.14.jar;C:\Users\sayan\.m2\repository\org\springframework\spring-beans\6.1.14\spring-beans-6.1.14.jar;C:\Users\sayan\.m2\repository\io\micrometer\micrometer-observation\1.13.6\micrometer-observation-1.13.6.jar;C:\Users\sayan\.m2\repository\io\micrometer\micrometer-commons\1.13.6\micrometer-commons-1.13.6.jar;C:\Users\sayan\.m2\repository\org\springframework\spring-webmvc\6.1.14\spring-webmvc-6.1.14.jar;C:\Users\sayan\.m2\repository\org\springframework\spring-context\6.1.14\spring-context-6.1.14.jar;C:\Users\sayan\.m2\repository\org\springframework\spring-expression\6.1.14\spring-expression-6.1.14.jar;C:\Users\sayan\.m2\repository\org\springframework\boot\spring-boot-starter-security\3.3.5\spring-boot-starter-security-3.3.5.jar;C:\Users\sayan\.m2\repository\org\springframework\spring-aop\6.1.14\spring-aop-6.1.14.jar;C:\Users\sayan\.m2\repository\org\springframework\security\spring-security-config\6.3.4\spring-security-config-6.3.4.jar;C:\Users\sayan\.m2\repository\org\springframework\security\spring-security-web\6.3.4\spring-security-web-6.3.4.jar;C:\Users\sayan\.m2\repository\org\springframework\boot\spring-boot-starter-data-jpa\3.3.5\spring-boot-starter-data-jpa-3.3.5.jar;C:\Users\sayan\.m2\repository\org\springframework\boot\spring-boot-starter-aop\3.3.5\spring-boot-starter-aop-3.3.5.jar;C:\Users\sayan\.m2\repository\org\aspectj\aspectjweaver\1.9.22.1\aspectjweaver-1.9.22.1.jar;C:\Users\sayan\.m2\repository\org\springframework\boot\spring-boot-starter-jdbc\3.3.5\spring-boot-starter-jdbc-3.3.5.jar;C:\Users\sayan\.m2\repository\com\zaxxer\HikariCP\5.1.0\HikariCP-5.1.0.jar;C:\Users\sayan\.m2\repository\org\springframework\spring-jdbc\6.1.14\spring-jdbc-6.1.14.jar;C:\Users\sayan\.m2\repository\org\hibernate\orm\hibernate-core\6.5.3.Final\hibernate-core-6.5.3.Final.jar;C:\Users\sayan\.m2\repository\jakarta\persistence\jakarta.persistence-api\3.1.0\jakarta.persistence-api-3.1.0.jar;C:\Users\sayan\.m2\repository\jakarta\transaction\jakarta.transaction-api\2.0.1\jakarta.transaction-api-2.0.1.jar;C:\Users\sayan\.m2\repository\org\jboss\logging\jboss-logging\3.5.3.Final\jboss-logging-3.5.3.Final.jar;C:\Users\sayan\.m2\repository\org\hibernate\common\hibernate-commons-annotations\6.0.6.Final\hibernate-commons-annotations-6.0.6.Final.jar;C:\Users\sayan\.m2\repository\io\smallrye\jandex\3.1.2\jandex-3.1.2.jar;C:\Users\sayan\.m2\repository\com\fasterxml\classmate\1.7.0\classmate-1.7.0.jar;C:\Users\sayan\.m2\repository\net\bytebuddy\byte-buddy\1.14.19\byte-buddy-1.14.19.jar;C:\Users\sayan\.m2\repository\org\glassfish\jaxb\jaxb-runtime\4.0.5\jaxb-runtime-4.0.5.jar;C:\Users\sayan\.m2\repository\org\glassfish\jaxb\jaxb-core\4.0.5\jaxb-core-4.0.5.jar;C:\Users\sayan\.m2\repository\org\eclipse\angus\angus-activation\2.0.2\angus-activation-2.0.2.jar;C:\Users\sayan\.m2\repository\org\glassfish\jaxb\txw2\4.0.5\txw2-4.0.5.jar;C:\Users\sayan\.m2\repository\com\sun\istack\istack-commons-runtime\4.1.2\istack-commons-runtime-4.1.2.jar;C:\Users\sayan\.m2\repository\jakarta\inject\jakarta.inject-api\2.0.1\jakarta.inject-api-2.0.1.jar;C:\Users\sayan\.m2\repository\org\antlr\antlr4-runtime\4.13.0\antlr4-runtime-4.13.0.jar;C:\Users\sayan\.m2\repository\org\springframework\data\spring-data-jpa\3.3.5\spring-data-jpa-3.3.5.jar;C:\Users\sayan\.m2\repository\org\springframework\data\spring-data-commons\3.3.5\spring-data-commons-3.3.5.jar;C:\Users\sayan\.m2\repository\org\springframework\spring-orm\6.1.14\spring-orm-6.1.14.jar;C:\Users\sayan\.m2\repository\org\springframework\spring-tx\6.1.14\spring-tx-6.1.14.jar;C:\Users\sayan\.m2\repository\org\slf4j\slf4j-api\2.0.16\slf4j-api-2.0.16.jar;C:\Users\sayan\.m2\repository\org\springframework\spring-aspects\6.1.14\spring-aspects-6.1.14.jar;C:\Users\sayan\.m2\repository\org\springframework\boot\spring-boot-starter-data-redis\3.3.5\spring-boot-starter-data-redis-3.3.5.jar;C:\Users\sayan\.m2\repository\io\lettuce\lettuce-core\6.3.2.RELEASE\lettuce-core-6.3.2.RELEASE.jar;C:\Users\sayan\.m2\repository\io\netty\netty-common\4.1.114.Final\netty-common-4.1.114.Final.jar;C:\Users\sayan\.m2\repository\io\netty\netty-handler\4.1.114.Final\netty-handler-4.1.114.Final.jar;C:\Users\sayan\.m2\repository\io\netty\netty-resolver\4.1.114.Final\netty-resolver-4.1.114.Final.jar;C:\Users\sayan\.m2\repository\io\netty\netty-buffer\4.1.114.Final\netty-buffer-4.1.114.Final.jar;C:\Users\sayan\.m2\repository\io\netty\netty-transport-native-unix-common\4.1.114.Final\netty-transport-native-unix-common-4.1.114.Final.jar;C:\Users\sayan\.m2\repository\io\netty\netty-codec\4.1.114.Final\netty-codec-4.1.114.Final.jar;C:\Users\sayan\.m2\repository\io\netty\netty-transport\4.1.114.Final\netty-transport-4.1.114.Final.jar;C:\Users\sayan\.m2\repository\io\projectreactor\reactor-core\3.6.11\reactor-core-3.6.11.jar;C:\Users\sayan\.m2\repository\org\reactivestreams\reactive-streams\1.0.4\reactive-streams-1.0.4.jar;C:\Users\sayan\.m2\repository\org\springframework\data\spring-data-redis\3.3.5\spring-data-redis-3.3.5.jar;C:\Users\sayan\.m2\repository\org\springframework\data\spring-data-keyvalue\3.3.5\spring-data-keyvalue-3.3.5.jar;C:\Users\sayan\.m2\repository\org\springframework\spring-oxm\6.1.14\spring-oxm-6.1.14.jar;C:\Users\sayan\.m2\repository\org\springframework\spring-context-support\6.1.14\spring-context-support-6.1.14.jar;C:\Users\sayan\.m2\repository\org\springframework\boot\spring-boot-starter-validation\3.3.5\spring-boot-starter-validation-3.3.5.jar;C:\Users\sayan\.m2\repository\org\apache\tomcat\embed\tomcat-embed-el\10.1.31\tomcat-embed-el-10.1.31.jar;C:\Users\sayan\.m2\repository\org\hibernate\validator\hibernate-validator\8.0.1.Final\hibernate-validator-8.0.1.Final.jar;C:\Users\sayan\.m2\repository\jakarta\validation\jakarta.validation-api\3.0.2\jakarta.validation-api-3.0.2.jar;C:\Users\sayan\.m2\repository\io\jsonwebtoken\jjwt-api\0.12.6\jjwt-api-0.12.6.jar;C:\Users\sayan\.m2\repository\io\jsonwebtoken\jjwt-impl\0.12.6\jjwt-impl-0.12.6.jar;C:\Users\sayan\.m2\repository\io\jsonwebtoken\jjwt-jackson\0.12.6\jjwt-jackson-0.12.6.jar;C:\Users\sayan\.m2\repository\com\fasterxml\jackson\core\jackson-databind\2.17.2\jackson-databind-2.17.2.jar;C:\Users\sayan\.m2\repository\com\fasterxml\jackson\core\jackson-annotations\2.17.2\jackson-annotations-2.17.2.jar;C:\Users\sayan\.m2\repository\com\fasterxml\jackson\core\jackson-core\2.17.2\jackson-core-2.17.2.jar;C:\Users\sayan\.m2\repository\org\postgresql\postgresql\42.7.4\postgresql-42.7.4.jar;C:\Users\sayan\.m2\repository\org\checkerframework\checker-qual\3.42.0\checker-qual-3.42.0.jar;C:\Users\sayan\.m2\repository\org\flywaydb\flyway-core\10.10.0\flyway-core-10.10.0.jar;C:\Users\sayan\.m2\repository\com\fasterxml\jackson\dataformat\jackson-dataformat-toml\2.17.2\jackson-dataformat-toml-2.17.2.jar;C:\Users\sayan\.m2\repository\com\google\code\gson\gson\2.10.1\gson-2.10.1.jar;C:\Users\sayan\.m2\repository\org\flywaydb\flyway-database-postgresql\10.10.0\flyway-database-postgresql-10.10.0.jar;C:\Users\sayan\.m2\repository\org\springframework\boot\spring-boot-starter-test\3.3.5\spring-boot-starter-test-3.3.5.jar;C:\Users\sayan\.m2\repository\org\springframework\boot\spring-boot-test\3.3.5\spring-boot-test-3.3.5.jar;C:\Users\sayan\.m2\repository\org\springframework\boot\spring-boot-test-autoconfigure\3.3.5\spring-boot-test-autoconfigure-3.3.5.jar;C:\Users\sayan\.m2\repository\com\jayway\jsonpath\json-path\2.9.0\json-path-2.9.0.jar;C:\Users\sayan\.m2\repository\jakarta\xml\bind\jakarta.xml.bind-api\4.0.2\jakarta.xml.bind-api-4.0.2.jar;C:\Users\sayan\.m2\repository\jakarta\activation\jakarta.activation-api\2.1.3\jakarta.activation-api-2.1.3.jar;C:\Users\sayan\.m2\repository\net\minidev\json-smart\2.5.1\json-smart-2.5.1.jar;C:\Users\sayan\.m2\repository\net\minidev\accessors-smart\2.5.1\accessors-smart-2.5.1.jar;C:\Users\sayan\.m2\repository\org\ow2\asm\asm\9.6\asm-9.6.jar;C:\Users\sayan\.m2\repository\org\assertj\assertj-core\3.25.3\assertj-core-3.25.3.jar;C:\Users\sayan\.m2\repository\org\awaitility\awaitility\4.2.2\awaitility-4.2.2.jar;C:\Users\sayan\.m2\repository\org\hamcrest\hamcrest\2.2\hamcrest-2.2.jar;C:\Users\sayan\.m2\repository\org\junit\jupiter\junit-jupiter\5.10.5\junit-jupiter-5.10.5.jar;C:\Users\sayan\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.10.5\junit-jupiter-api-5.10.5.jar;C:\Users\sayan\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\sayan\.m2\repository\org\junit\platform\junit-platform-commons\1.10.5\junit-platform-commons-1.10.5.jar;C:\Users\sayan\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\sayan\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.10.5\junit-jupiter-params-5.10.5.jar;C:\Users\sayan\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.10.5\junit-jupiter-engine-5.10.5.jar;C:\Users\sayan\.m2\repository\org\junit\platform\junit-platform-engine\1.10.5\junit-platform-engine-1.10.5.jar;C:\Users\sayan\.m2\repository\org\mockito\mockito-core\5.11.0\mockito-core-5.11.0.jar;C:\Users\sayan\.m2\repository\net\bytebuddy\byte-buddy-agent\1.14.19\byte-buddy-agent-1.14.19.jar;C:\Users\sayan\.m2\repository\org\objenesis\objenesis\3.3\objenesis-3.3.jar;C:\Users\sayan\.m2\repository\org\mockito\mockito-junit-jupiter\5.11.0\mockito-junit-jupiter-5.11.0.jar;C:\Users\sayan\.m2\repository\org\skyscreamer\jsonassert\1.5.3\jsonassert-1.5.3.jar;C:\Users\sayan\.m2\repository\com\vaadin\external\google\android-json\0.0.20131108.vaadin1\android-json-0.0.20131108.vaadin1.jar;C:\Users\sayan\.m2\repository\org\springframework\spring-core\6.1.14\spring-core-6.1.14.jar;C:\Users\sayan\.m2\repository\org\springframework\spring-jcl\6.1.14\spring-jcl-6.1.14.jar;C:\Users\sayan\.m2\repository\org\springframework\spring-test\6.1.14\spring-test-6.1.14.jar;C:\Users\sayan\.m2\repository\org\xmlunit\xmlunit-core\2.9.1\xmlunit-core-2.9.1.jar;C:\Users\sayan\.m2\repository\org\springframework\security\spring-security-test\6.3.4\spring-security-test-6.3.4.jar;C:\Users\sayan\.m2\repository\org\springframework\security\spring-security-core\6.3.4\spring-security-core-6.3.4.jar;C:\Users\sayan\.m2\repository\org\springframework\security\spring-security-crypto\6.3.4\spring-security-crypto-6.3.4.jar;C:\Users\sayan\.m2\repository\com\h2database\h2\2.2.224\h2-2.2.224.jar;"/>
+    <property name="java.vm.vendor" value="Oracle Corporation"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="user.variant" value=""/>
+    <property name="java.vendor.url" value="https://java.oracle.com/"/>
+    <property name="user.timezone" value="Asia/Calcutta"/>
+    <property name="org.jboss.logging.provider" value="slf4j"/>
+    <property name="os.name" value="Windows 11"/>
+    <property name="java.vm.specification.version" value="21"/>
+    <property name="user.country" value="IN"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="sun.boot.library.path" value="C:\Program Files\Java\jdk-21\bin"/>
+    <property name="sun.java.command" value="C:\Users\sayan\AppData\Local\Temp\surefire14148110290088893583\surefirebooter-20261129013621853_3.jar C:\Users\sayan\AppData\Local\Temp\surefire14148110290088893583 2026-11-29T01-36-13_676-jvmRun1 surefire-20261129013621853_1tmp surefire_0-20261129013621853_2tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="surefire.test.class.path" value="D:\TDS WORKS\Sambar &amp; Spicy\Sambar_And_Spicy_BACKEND\target\test-classes;D:\TDS WORKS\Sambar &amp; Spicy\Sambar_And_Spicy_BACKEND\target\classes;C:\Users\sayan\.m2\repository\org\springframework\boot\spring-boot-starter-web\3.3.5\spring-boot-starter-web-3.3.5.jar;C:\Users\sayan\.m2\repository\org\springframework\boot\spring-boot-starter\3.3.5\spring-boot-starter-3.3.5.jar;C:\Users\sayan\.m2\repository\org\springframework\boot\spring-boot\3.3.5\spring-boot-3.3.5.jar;C:\Users\sayan\.m2\repository\org\springframework\boot\spring-boot-autoconfigure\3.3.5\spring-boot-autoconfigure-3.3.5.jar;C:\Users\sayan\.m2\repository\org\springframework\boot\spring-boot-starter-logging\3.3.5\spring-boot-starter-logging-3.3.5.jar;C:\Users\sayan\.m2\repository\ch\qos\logback\logback-classic\1.5.11\logback-classic-1.5.11.jar;C:\Users\sayan\.m2\repository\ch\qos\logback\logback-core\1.5.11\logback-core-1.5.11.jar;C:\Users\sayan\.m2\repository\org\apache\logging\log4j\log4j-to-slf4j\2.23.1\log4j-to-slf4j-2.23.1.jar;C:\Users\sayan\.m2\repository\org\apache\logging\log4j\log4j-api\2.23.1\log4j-api-2.23.1.jar;C:\Users\sayan\.m2\repository\org\slf4j\jul-to-slf4j\2.0.16\jul-to-slf4j-2.0.16.jar;C:\Users\sayan\.m2\repository\jakarta\annotation\jakarta.annotation-api\2.1.1\jakarta.annotation-api-2.1.1.jar;C:\Users\sayan\.m2\repository\org\yaml\snakeyaml\2.2\snakeyaml-2.2.jar;C:\Users\sayan\.m2\repository\org\springframework\boot\spring-boot-starter-json\3.3.5\spring-boot-starter-json-3.3.5.jar;C:\Users\sayan\.m2\repository\com\fasterxml\jackson\datatype\jackson-datatype-jdk8\2.17.2\jackson-datatype-jdk8-2.17.2.jar;C:\Users\sayan\.m2\repository\com\fasterxml\jackson\datatype\jackson-datatype-jsr310\2.17.2\jackson-datatype-jsr310-2.17.2.jar;C:\Users\sayan\.m2\repository\com\fasterxml\jackson\module\jackson-module-parameter-names\2.17.2\jackson-module-parameter-names-2.17.2.jar;C:\Users\sayan\.m2\repository\org\springframework\boot\spring-boot-starter-tomcat\3.3.5\spring-boot-starter-tomcat-3.3.5.jar;C:\Users\sayan\.m2\repository\org\apache\tomcat\embed\tomcat-embed-core\10.1.31\tomcat-embed-core-10.1.31.jar;C:\Users\sayan\.m2\repository\org\apache\tomcat\embed\tomcat-embed-websocket\10.1.31\tomcat-embed-websocket-10.1.31.jar;C:\Users\sayan\.m2\repository\org\springframework\spring-web\6.1.14\spring-web-6.1.14.jar;C:\Users\sayan\.m2\repository\org\springframework\spring-beans\6.1.14\spring-beans-6.1.14.jar;C:\Users\sayan\.m2\repository\io\micrometer\micrometer-observation\1.13.6\micrometer-observation-1.13.6.jar;C:\Users\sayan\.m2\repository\io\micrometer\micrometer-commons\1.13.6\micrometer-commons-1.13.6.jar;C:\Users\sayan\.m2\repository\org\springframework\spring-webmvc\6.1.14\spring-webmvc-6.1.14.jar;C:\Users\sayan\.m2\repository\org\springframework\spring-context\6.1.14\spring-context-6.1.14.jar;C:\Users\sayan\.m2\repository\org\springframework\spring-expression\6.1.14\spring-expression-6.1.14.jar;C:\Users\sayan\.m2\repository\org\springframework\boot\spring-boot-starter-security\3.3.5\spring-boot-starter-security-3.3.5.jar;C:\Users\sayan\.m2\repository\org\springframework\spring-aop\6.1.14\spring-aop-6.1.14.jar;C:\Users\sayan\.m2\repository\org\springframework\security\spring-security-config\6.3.4\spring-security-config-6.3.4.jar;C:\Users\sayan\.m2\repository\org\springframework\security\spring-security-web\6.3.4\spring-security-web-6.3.4.jar;C:\Users\sayan\.m2\repository\org\springframework\boot\spring-boot-starter-data-jpa\3.3.5\spring-boot-starter-data-jpa-3.3.5.jar;C:\Users\sayan\.m2\repository\org\springframework\boot\spring-boot-starter-aop\3.3.5\spring-boot-starter-aop-3.3.5.jar;C:\Users\sayan\.m2\repository\org\aspectj\aspectjweaver\1.9.22.1\aspectjweaver-1.9.22.1.jar;C:\Users\sayan\.m2\repository\org\springframework\boot\spring-boot-starter-jdbc\3.3.5\spring-boot-starter-jdbc-3.3.5.jar;C:\Users\sayan\.m2\repository\com\zaxxer\HikariCP\5.1.0\HikariCP-5.1.0.jar;C:\Users\sayan\.m2\repository\org\springframework\spring-jdbc\6.1.14\spring-jdbc-6.1.14.jar;C:\Users\sayan\.m2\repository\org\hibernate\orm\hibernate-core\6.5.3.Final\hibernate-core-6.5.3.Final.jar;C:\Users\sayan\.m2\repository\jakarta\persistence\jakarta.persistence-api\3.1.0\jakarta.persistence-api-3.1.0.jar;C:\Users\sayan\.m2\repository\jakarta\transaction\jakarta.transaction-api\2.0.1\jakarta.transaction-api-2.0.1.jar;C:\Users\sayan\.m2\repository\org\jboss\logging\jboss-logging\3.5.3.Final\jboss-logging-3.5.3.Final.jar;C:\Users\sayan\.m2\repository\org\hibernate\common\hibernate-commons-annotations\6.0.6.Final\hibernate-commons-annotations-6.0.6.Final.jar;C:\Users\sayan\.m2\repository\io\smallrye\jandex\3.1.2\jandex-3.1.2.jar;C:\Users\sayan\.m2\repository\com\fasterxml\classmate\1.7.0\classmate-1.7.0.jar;C:\Users\sayan\.m2\repository\net\bytebuddy\byte-buddy\1.14.19\byte-buddy-1.14.19.jar;C:\Users\sayan\.m2\repository\org\glassfish\jaxb\jaxb-runtime\4.0.5\jaxb-runtime-4.0.5.jar;C:\Users\sayan\.m2\repository\org\glassfish\jaxb\jaxb-core\4.0.5\jaxb-core-4.0.5.jar;C:\Users\sayan\.m2\repository\org\eclipse\angus\angus-activation\2.0.2\angus-activation-2.0.2.jar;C:\Users\sayan\.m2\repository\org\glassfish\jaxb\txw2\4.0.5\txw2-4.0.5.jar;C:\Users\sayan\.m2\repository\com\sun\istack\istack-commons-runtime\4.1.2\istack-commons-runtime-4.1.2.jar;C:\Users\sayan\.m2\repository\jakarta\inject\jakarta.inject-api\2.0.1\jakarta.inject-api-2.0.1.jar;C:\Users\sayan\.m2\repository\org\antlr\antlr4-runtime\4.13.0\antlr4-runtime-4.13.0.jar;C:\Users\sayan\.m2\repository\org\springframework\data\spring-data-jpa\3.3.5\spring-data-jpa-3.3.5.jar;C:\Users\sayan\.m2\repository\org\springframework\data\spring-data-commons\3.3.5\spring-data-commons-3.3.5.jar;C:\Users\sayan\.m2\repository\org\springframework\spring-orm\6.1.14\spring-orm-6.1.14.jar;C:\Users\sayan\.m2\repository\org\springframework\spring-tx\6.1.14\spring-tx-6.1.14.jar;C:\Users\sayan\.m2\repository\org\slf4j\slf4j-api\2.0.16\slf4j-api-2.0.16.jar;C:\Users\sayan\.m2\repository\org\springframework\spring-aspects\6.1.14\spring-aspects-6.1.14.jar;C:\Users\sayan\.m2\repository\org\springframework\boot\spring-boot-starter-data-redis\3.3.5\spring-boot-starter-data-redis-3.3.5.jar;C:\Users\sayan\.m2\repository\io\lettuce\lettuce-core\6.3.2.RELEASE\lettuce-core-6.3.2.RELEASE.jar;C:\Users\sayan\.m2\repository\io\netty\netty-common\4.1.114.Final\netty-common-4.1.114.Final.jar;C:\Users\sayan\.m2\repository\io\netty\netty-handler\4.1.114.Final\netty-handler-4.1.114.Final.jar;C:\Users\sayan\.m2\repository\io\netty\netty-resolver\4.1.114.Final\netty-resolver-4.1.114.Final.jar;C:\Users\sayan\.m2\repository\io\netty\netty-buffer\4.1.114.Final\netty-buffer-4.1.114.Final.jar;C:\Users\sayan\.m2\repository\io\netty\netty-transport-native-unix-common\4.1.114.Final\netty-transport-native-unix-common-4.1.114.Final.jar;C:\Users\sayan\.m2\repository\io\netty\netty-codec\4.1.114.Final\netty-codec-4.1.114.Final.jar;C:\Users\sayan\.m2\repository\io\netty\netty-transport\4.1.114.Final\netty-transport-4.1.114.Final.jar;C:\Users\sayan\.m2\repository\io\projectreactor\reactor-core\3.6.11\reactor-core-3.6.11.jar;C:\Users\sayan\.m2\repository\org\reactivestreams\reactive-streams\1.0.4\reactive-streams-1.0.4.jar;C:\Users\sayan\.m2\repository\org\springframework\data\spring-data-redis\3.3.5\spring-data-redis-3.3.5.jar;C:\Users\sayan\.m2\repository\org\springframework\data\spring-data-keyvalue\3.3.5\spring-data-keyvalue-3.3.5.jar;C:\Users\sayan\.m2\repository\org\springframework\spring-oxm\6.1.14\spring-oxm-6.1.14.jar;C:\Users\sayan\.m2\repository\org\springframework\spring-context-support\6.1.14\spring-context-support-6.1.14.jar;C:\Users\sayan\.m2\repository\org\springframework\boot\spring-boot-starter-validation\3.3.5\spring-boot-starter-validation-3.3.5.jar;C:\Users\sayan\.m2\repository\org\apache\tomcat\embed\tomcat-embed-el\10.1.31\tomcat-embed-el-10.1.31.jar;C:\Users\sayan\.m2\repository\org\hibernate\validator\hibernate-validator\8.0.1.Final\hibernate-validator-8.0.1.Final.jar;C:\Users\sayan\.m2\repository\jakarta\validation\jakarta.validation-api\3.0.2\jakarta.validation-api-3.0.2.jar;C:\Users\sayan\.m2\repository\io\jsonwebtoken\jjwt-api\0.12.6\jjwt-api-0.12.6.jar;C:\Users\sayan\.m2\repository\io\jsonwebtoken\jjwt-impl\0.12.6\jjwt-impl-0.12.6.jar;C:\Users\sayan\.m2\repository\io\jsonwebtoken\jjwt-jackson\0.12.6\jjwt-jackson-0.12.6.jar;C:\Users\sayan\.m2\repository\com\fasterxml\jackson\core\jackson-databind\2.17.2\jackson-databind-2.17.2.jar;C:\Users\sayan\.m2\repository\com\fasterxml\jackson\core\jackson-annotations\2.17.2\jackson-annotations-2.17.2.jar;C:\Users\sayan\.m2\repository\com\fasterxml\jackson\core\jackson-core\2.17.2\jackson-core-2.17.2.jar;C:\Users\sayan\.m2\repository\org\postgresql\postgresql\42.7.4\postgresql-42.7.4.jar;C:\Users\sayan\.m2\repository\org\checkerframework\checker-qual\3.42.0\checker-qual-3.42.0.jar;C:\Users\sayan\.m2\repository\org\flywaydb\flyway-core\10.10.0\flyway-core-10.10.0.jar;C:\Users\sayan\.m2\repository\com\fasterxml\jackson\dataformat\jackson-dataformat-toml\2.17.2\jackson-dataformat-toml-2.17.2.jar;C:\Users\sayan\.m2\repository\com\google\code\gson\gson\2.10.1\gson-2.10.1.jar;C:\Users\sayan\.m2\repository\org\flywaydb\flyway-database-postgresql\10.10.0\flyway-database-postgresql-10.10.0.jar;C:\Users\sayan\.m2\repository\org\springframework\boot\spring-boot-starter-test\3.3.5\spring-boot-starter-test-3.3.5.jar;C:\Users\sayan\.m2\repository\org\springframework\boot\spring-boot-test\3.3.5\spring-boot-test-3.3.5.jar;C:\Users\sayan\.m2\repository\org\springframework\boot\spring-boot-test-autoconfigure\3.3.5\spring-boot-test-autoconfigure-3.3.5.jar;C:\Users\sayan\.m2\repository\com\jayway\jsonpath\json-path\2.9.0\json-path-2.9.0.jar;C:\Users\sayan\.m2\repository\jakarta\xml\bind\jakarta.xml.bind-api\4.0.2\jakarta.xml.bind-api-4.0.2.jar;C:\Users\sayan\.m2\repository\jakarta\activation\jakarta.activation-api\2.1.3\jakarta.activation-api-2.1.3.jar;C:\Users\sayan\.m2\repository\net\minidev\json-smart\2.5.1\json-smart-2.5.1.jar;C:\Users\sayan\.m2\repository\net\minidev\accessors-smart\2.5.1\accessors-smart-2.5.1.jar;C:\Users\sayan\.m2\repository\org\ow2\asm\asm\9.6\asm-9.6.jar;C:\Users\sayan\.m2\repository\org\assertj\assertj-core\3.25.3\assertj-core-3.25.3.jar;C:\Users\sayan\.m2\repository\org\awaitility\awaitility\4.2.2\awaitility-4.2.2.jar;C:\Users\sayan\.m2\repository\org\hamcrest\hamcrest\2.2\hamcrest-2.2.jar;C:\Users\sayan\.m2\repository\org\junit\jupiter\junit-jupiter\5.10.5\junit-jupiter-5.10.5.jar;C:\Users\sayan\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.10.5\junit-jupiter-api-5.10.5.jar;C:\Users\sayan\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\sayan\.m2\repository\org\junit\platform\junit-platform-commons\1.10.5\junit-platform-commons-1.10.5.jar;C:\Users\sayan\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\sayan\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.10.5\junit-jupiter-params-5.10.5.jar;C:\Users\sayan\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.10.5\junit-jupiter-engine-5.10.5.jar;C:\Users\sayan\.m2\repository\org\junit\platform\junit-platform-engine\1.10.5\junit-platform-engine-1.10.5.jar;C:\Users\sayan\.m2\repository\org\mockito\mockito-core\5.11.0\mockito-core-5.11.0.jar;C:\Users\sayan\.m2\repository\net\bytebuddy\byte-buddy-agent\1.14.19\byte-buddy-agent-1.14.19.jar;C:\Users\sayan\.m2\repository\org\objenesis\objenesis\3.3\objenesis-3.3.jar;C:\Users\sayan\.m2\repository\org\mockito\mockito-junit-jupiter\5.11.0\mockito-junit-jupiter-5.11.0.jar;C:\Users\sayan\.m2\repository\org\skyscreamer\jsonassert\1.5.3\jsonassert-1.5.3.jar;C:\Users\sayan\.m2\repository\com\vaadin\external\google\android-json\0.0.20131108.vaadin1\android-json-0.0.20131108.vaadin1.jar;C:\Users\sayan\.m2\repository\org\springframework\spring-core\6.1.14\spring-core-6.1.14.jar;C:\Users\sayan\.m2\repository\org\springframework\spring-jcl\6.1.14\spring-jcl-6.1.14.jar;C:\Users\sayan\.m2\repository\org\springframework\spring-test\6.1.14\spring-test-6.1.14.jar;C:\Users\sayan\.m2\repository\org\xmlunit\xmlunit-core\2.9.1\xmlunit-core-2.9.1.jar;C:\Users\sayan\.m2\repository\org\springframework\security\spring-security-test\6.3.4\spring-security-test-6.3.4.jar;C:\Users\sayan\.m2\repository\org\springframework\security\spring-security-core\6.3.4\spring-security-core-6.3.4.jar;C:\Users\sayan\.m2\repository\org\springframework\security\spring-security-crypto\6.3.4\spring-security-crypto-6.3.4.jar;C:\Users\sayan\.m2\repository\com\h2database\h2\2.2.224\h2-2.2.224.jar;"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="C:\"/>
+    <property name="user.language" value="en"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2025-07-15"/>
+    <property name="java.home" value="C:\Program Files\Java\jdk-21"/>
+    <property name="file.separator" value="\"/>
+    <property name="basedir" value="D:\TDS WORKS\Sambar &amp; Spicy\Sambar_And_Spicy_BACKEND"/>
+    <property name="java.vm.compressedOopsMode" value="32-bit"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="FILE_LOG_CHARSET" value="UTF-8"/>
+    <property name="java.awt.headless" value="true"/>
+    <property name="surefire.real.class.path" value="C:\Users\sayan\AppData\Local\Temp\surefire14148110290088893583\surefirebooter-20261129013621853_3.jar"/>
+    <property name="user.script" value=""/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="21.0.8+12-LTS-250"/>
+    <property name="user.name" value="sayan"/>
+    <property name="stdout.encoding" value="UTF-8"/>
+    <property name="path.separator" value=";"/>
+    <property name="os.version" value="10.0"/>
+    <property name="java.runtime.name" value="Java(TM) SE Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="java.vm.name" value="Java HotSpot(TM) 64-Bit Server VM"/>
+    <property name="logging.level.root" value="WARN"/>
+    <property name="localRepository" value="C:\Users\sayan\.m2\repository"/>
+    <property name="java.vendor.url.bug" value="https://bugreport.java.com/bugreport/"/>
+    <property name="java.io.tmpdir" value="C:\Users\sayan\AppData\Local\Temp\"/>
+    <property name="java.version" value="21.0.8"/>
+    <property name="user.dir" value="D:\TDS WORKS\Sambar &amp; Spicy\Sambar_And_Spicy_BACKEND"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="PID" value="21848"/>
+    <property name="sun.os.patch.level" value=""/>
+    <property name="CONSOLE_LOG_CHARSET" value="UTF-8"/>
+    <property name="native.encoding" value="UTF-8"/>
+    <property name="java.library.path" value="C:\Program Files\Java\jdk-21\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\Users\sayan\.codex\tmp\arg0-windows\codex-arg0d5M1t7;C:\Program Files\Java\jdk-17\bin;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\NVIDIA Corporation\NVIDIA NvDLISR;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\nodejs\;C:\ProgramData\chocolatey\bin;C:\Users\sayan\AppData\Local\Programs\Python\Python310-32;C:\Users\sayan\AppData\Local\Programs\Python\Python310-32\Scripts;C:\Program Files\Git\cmd;C:\Program Files\Java\jdk-21\bin;C:\Program Files\MySQL\MySQL Server 8.0\bin;C:\Program Files\WSL\;C:\Users\sayan\.config\herd\bin;C:\Users\sayan\AppData\Local\Programs\Python\Python310\Scripts\;C:\Users\sayan\AppData\Local\Programs\Python\Python310\;C:\Users\sayan\AppData\Local\Microsoft\WindowsApps;C:\Users\sayan\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\sayan\AppData\Roaming\npm;C:\Users\sayan\AppData\Local\Programs\Python\Python310;C:\Users\sayan\AppData\Local\Programs\Python\Python310\Scripts;C:\Users\sayan\AppData\Local\Programs\Ollama;C:\Users\sayan\AppData\Local\Programs\Antigravity\bin;C:\Users\sayan\AppData\Local\Android\Sdk\platform-tools;D:\Priority Solution\cursor\resources\app\bin;C:\Users\sayan\.dotnet\tools;C:\Users\sayan\AppData\Local\Programs\Microsoft VS Code\bin\copilot-shim;C:\Users\sayan\AppData\Local\Programs\DockerDesktop\resources\bin;C:\Users\sayan\AppData\Local\Programs\Antigravity IDE\bin;c:\Users\sayan\.vscode\extensions\openai.chatgpt-26.1120.50957-win32-x64\bin\windows-x86_64;."/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="stderr.encoding" value="UTF-8"/>
+    <property name="java.vendor" value="Oracle Corporation"/>
+    <property name="java.vm.version" value="21.0.8+12-LTS-250"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="maven.repo.local" value="C:\Users\sayan\.m2\repository"/>
+    <property name="java.class.version" value="65.0"/>
+    <property name="LOGGED_APPLICATION_NAME" value="[sambar-spicy-backend] "/>
+  </properties>
+  <testcase name="testBillingCannotCreateCategory" classname="com.sambarspicy.MenuManagementIntegrationTest" time="0.05">
+    <system-out><![CDATA[2026-11-29T01:37:05.647+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] .b.t.c.SpringBootTestContextBootstrapper : Neither @ContextConfiguration nor @ContextHierarchy found for test class [MenuManagementIntegrationTest]: using SpringBootContextLoader
+2026-11-29T01:37:05.649+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] .b.t.c.SpringBootTestContextBootstrapper : Using ContextCustomizerFactory implementations for test class [MenuManagementIntegrationTest]: [ImportsContextCustomizerFactory, ExcludeFilterContextCustomizerFactory, HttpGraphQlTesterContextCustomizerFactory, DuplicateJsonObjectContextCustomizerFactory, MockitoContextCustomizerFactory, TestRestTemplateContextCustomizerFactory, WebTestClientContextCustomizerFactory, DisableReactorResourceFactoryGlobalResourcesContextCustomizerFactory, OnFailureConditionReportContextCustomizerFactory, OverrideAutoConfigurationContextCustomizerFactory, ObservabilityContextCustomizerFactory, TypeExcludeFiltersContextCustomizerFactory, PropertyMappingContextCustomizerFactory, WebDriverContextCustomizerFactory, MockServerContainerContextCustomizerFactory, DynamicPropertiesContextCustomizerFactory]
+2026-11-29T01:37:05.651+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] .b.t.c.SpringBootTestContextBootstrapper : Using ContextCustomizers for test class [MenuManagementIntegrationTest]: [ImportsContextCustomizer, ExcludeFilterContextCustomizer, DuplicateJsonObjectContextCustomizer, MockitoContextCustomizer, TestRestTemplateContextCustomizer, DisableReactorResourceFactoryGlobalResourcesContextCustomizerCustomizer, OnFailureConditionReportContextCustomizer, DisableObservabilityContextCustomizer, PropertyMappingContextCustomizer, WebDriverContextCustomizer]
+2026-11-29T01:37:05.651+05:30  INFO 21848 --- [sambar-spicy-backend] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.sambarspicy.SambarSpicyApplication for test class com.sambarspicy.MenuManagementIntegrationTest
+2026-11-29T01:37:05.652+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] .b.t.c.SpringBootTestContextBootstrapper : Using TestExecutionListeners for test class [MenuManagementIntegrationTest]: [ServletTestExecutionListener, DirtiesContextBeforeModesTestExecutionListener, ApplicationEventsTestExecutionListener, MockitoTestExecutionListener, DependencyInjectionTestExecutionListener, DirtiesContextTestExecutionListener, TransactionalTestExecutionListener, SqlScriptsTestExecutionListener, EventPublishingTestExecutionListener, WithSecurityContextTestExecutionListener, ReactorContextTestExecutionListener, ResetMocksTestExecutionListener, RestDocsTestExecutionListener, MockRestServiceServerResetTestExecutionListener, MockMvcPrintOnlyOnFailureTestExecutionListener, WebDriverTestExecutionListener, MockWebServiceServerTestExecutionListener]
+2026-11-29T01:37:05.664+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        bi1_0.id,
+        bi1_0.bill_id,
+        bi1_0.created_at,
+        bi1_0.estimated_unit_cost_snapshot,
+        bi1_0.item_name_snapshot,
+        bi1_0.line_discount_amount,
+        bi1_0.line_net_total,
+        bi1_0.line_total,
+        bi1_0.menu_item_id,
+        bi1_0.portion,
+        bi1_0.quantity,
+        bi1_0.unit_price 
+    from
+        bill_items bi1_0
+2026-11-29T01:37:05.673+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        b1_0.id,
+        b1_0.bill_number,
+        b1_0.business_date,
+        b1_0.cancel_reason,
+        b1_0.cancelled_at,
+        b1_0.cancelled_by,
+        b1_0.checkout_key,
+        b1_0.client_bill_id,
+        b1_0.created_at,
+        b1_0.created_by,
+        b1_0.discount_amount,
+        b1_0.held_at,
+        b1_0.hold_label,
+        b1_0.item_count,
+        b1_0.note,
+        b1_0.paid_at,
+        b1_0.paid_by,
+        b1_0.round_off_amount,
+        b1_0.status,
+        b1_0.store_address_snapshot,
+        b1_0.store_name_snapshot,
+        b1_0.store_phone_snapshot,
+        b1_0.subtotal_amount,
+        b1_0.total_amount,
+        b1_0.updated_at 
+    from
+        bills b1_0
+2026-11-29T01:37:05.677+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        mi1_0.id,
+        mi1_0.category_id,
+        mi1_0.created_at,
+        mi1_0.description,
+        mi1_0.dietary_type,
+        mi1_0.estimated_unit_cost,
+        mi1_0.half_estimated_unit_cost,
+        mi1_0.half_selling_price,
+        mi1_0.has_half_portion,
+        mi1_0.image_path,
+        mi1_0.is_available,
+        mi1_0.name,
+        mi1_0.selling_price,
+        mi1_0.sku,
+        mi1_0.sort_order,
+        mi1_0.updated_at 
+    from
+        menu_items mi1_0
+2026-11-29T01:37:05.679+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    delete 
+    from
+        menu_items 
+    where
+        id=?
+2026-11-29T01:37:05.682+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        c1_0.id,
+        c1_0.created_at,
+        c1_0.image_path,
+        c1_0.is_active,
+        c1_0.name,
+        c1_0.sort_order,
+        c1_0.updated_at 
+    from
+        categories c1_0
+2026-11-29T01:37:05.684+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    delete 
+    from
+        categories 
+    where
+        id=?
+2026-11-29T01:37:05.686+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    delete 
+    from
+        categories 
+    where
+        id=?
+2026-11-29T01:37:05.688+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        categories
+        (created_at, image_path, is_active, name, sort_order, updated_at, id) 
+    values
+        (?, ?, ?, ?, ?, ?, default)
+]]></system-out>
+  </testcase>
+  <testcase name="testCreateDishWithPortions" classname="com.sambarspicy.MenuManagementIntegrationTest" time="0.084">
+    <system-out><![CDATA[2026-11-29T01:37:05.712+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        bi1_0.id,
+        bi1_0.bill_id,
+        bi1_0.created_at,
+        bi1_0.estimated_unit_cost_snapshot,
+        bi1_0.item_name_snapshot,
+        bi1_0.line_discount_amount,
+        bi1_0.line_net_total,
+        bi1_0.line_total,
+        bi1_0.menu_item_id,
+        bi1_0.portion,
+        bi1_0.quantity,
+        bi1_0.unit_price 
+    from
+        bill_items bi1_0
+2026-11-29T01:37:05.714+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        b1_0.id,
+        b1_0.bill_number,
+        b1_0.business_date,
+        b1_0.cancel_reason,
+        b1_0.cancelled_at,
+        b1_0.cancelled_by,
+        b1_0.checkout_key,
+        b1_0.client_bill_id,
+        b1_0.created_at,
+        b1_0.created_by,
+        b1_0.discount_amount,
+        b1_0.held_at,
+        b1_0.hold_label,
+        b1_0.item_count,
+        b1_0.note,
+        b1_0.paid_at,
+        b1_0.paid_by,
+        b1_0.round_off_amount,
+        b1_0.status,
+        b1_0.store_address_snapshot,
+        b1_0.store_name_snapshot,
+        b1_0.store_phone_snapshot,
+        b1_0.subtotal_amount,
+        b1_0.total_amount,
+        b1_0.updated_at 
+    from
+        bills b1_0
+2026-11-29T01:37:05.718+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        mi1_0.id,
+        mi1_0.category_id,
+        mi1_0.created_at,
+        mi1_0.description,
+        mi1_0.dietary_type,
+        mi1_0.estimated_unit_cost,
+        mi1_0.half_estimated_unit_cost,
+        mi1_0.half_selling_price,
+        mi1_0.has_half_portion,
+        mi1_0.image_path,
+        mi1_0.is_available,
+        mi1_0.name,
+        mi1_0.selling_price,
+        mi1_0.sku,
+        mi1_0.sort_order,
+        mi1_0.updated_at 
+    from
+        menu_items mi1_0
+2026-11-29T01:37:05.722+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        c1_0.id,
+        c1_0.created_at,
+        c1_0.image_path,
+        c1_0.is_active,
+        c1_0.name,
+        c1_0.sort_order,
+        c1_0.updated_at 
+    from
+        categories c1_0
+2026-11-29T01:37:05.724+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    delete 
+    from
+        categories 
+    where
+        id=?
+2026-11-29T01:37:05.725+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        categories
+        (created_at, image_path, is_active, name, sort_order, updated_at, id) 
+    values
+        (?, ?, ?, ?, ?, ?, default)
+2026-11-29T01:37:05.736+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.sambarspicy.controller.MenuItemController#createMenuItem(MenuItemRequest)
+2026-11-29T01:37:05.745+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [com.sambarspicy.dto.MenuItemRequest@16e578fc]
+2026-11-29T01:37:05.758+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        c1_0.id,
+        c1_0.created_at,
+        c1_0.image_path,
+        c1_0.is_active,
+        c1_0.name,
+        c1_0.sort_order,
+        c1_0.updated_at 
+    from
+        categories c1_0 
+    where
+        c1_0.id=?
+2026-11-29T01:37:05.766+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        mi1_0.id 
+    from
+        menu_items mi1_0 
+    where
+        mi1_0.category_id=? 
+        and upper(mi1_0.name)=upper(?) 
+    fetch
+        first ? rows only
+2026-11-29T01:37:05.772+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        mi1_0.id 
+    from
+        menu_items mi1_0 
+    where
+        upper(mi1_0.sku)=upper(?) 
+    fetch
+        first ? rows only
+2026-11-29T01:37:05.775+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        menu_items
+        (category_id, created_at, description, dietary_type, estimated_unit_cost, half_estimated_unit_cost, half_selling_price, has_half_portion, image_path, is_available, name, selling_price, sku, sort_order, updated_at, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, default)
+2026-11-29T01:37:05.784+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-29T01:37:05.785+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [com.sambarspicy.dto.MenuItemDto@3fbc770d]
+]]></system-out>
+  </testcase>
+  <testcase name="testClearOptionalFields" classname="com.sambarspicy.MenuManagementIntegrationTest" time="0.097">
+    <system-out><![CDATA[2026-11-29T01:37:05.798+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        bi1_0.id,
+        bi1_0.bill_id,
+        bi1_0.created_at,
+        bi1_0.estimated_unit_cost_snapshot,
+        bi1_0.item_name_snapshot,
+        bi1_0.line_discount_amount,
+        bi1_0.line_net_total,
+        bi1_0.line_total,
+        bi1_0.menu_item_id,
+        bi1_0.portion,
+        bi1_0.quantity,
+        bi1_0.unit_price 
+    from
+        bill_items bi1_0
+2026-11-29T01:37:05.800+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        b1_0.id,
+        b1_0.bill_number,
+        b1_0.business_date,
+        b1_0.cancel_reason,
+        b1_0.cancelled_at,
+        b1_0.cancelled_by,
+        b1_0.checkout_key,
+        b1_0.client_bill_id,
+        b1_0.created_at,
+        b1_0.created_by,
+        b1_0.discount_amount,
+        b1_0.held_at,
+        b1_0.hold_label,
+        b1_0.item_count,
+        b1_0.note,
+        b1_0.paid_at,
+        b1_0.paid_by,
+        b1_0.round_off_amount,
+        b1_0.status,
+        b1_0.store_address_snapshot,
+        b1_0.store_name_snapshot,
+        b1_0.store_phone_snapshot,
+        b1_0.subtotal_amount,
+        b1_0.total_amount,
+        b1_0.updated_at 
+    from
+        bills b1_0
+2026-11-29T01:37:05.802+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        mi1_0.id,
+        mi1_0.category_id,
+        mi1_0.created_at,
+        mi1_0.description,
+        mi1_0.dietary_type,
+        mi1_0.estimated_unit_cost,
+        mi1_0.half_estimated_unit_cost,
+        mi1_0.half_selling_price,
+        mi1_0.has_half_portion,
+        mi1_0.image_path,
+        mi1_0.is_available,
+        mi1_0.name,
+        mi1_0.selling_price,
+        mi1_0.sku,
+        mi1_0.sort_order,
+        mi1_0.updated_at 
+    from
+        menu_items mi1_0
+2026-11-29T01:37:05.805+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    delete 
+    from
+        menu_items 
+    where
+        id=?
+2026-11-29T01:37:05.808+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        c1_0.id,
+        c1_0.created_at,
+        c1_0.image_path,
+        c1_0.is_active,
+        c1_0.name,
+        c1_0.sort_order,
+        c1_0.updated_at 
+    from
+        categories c1_0
+2026-11-29T01:37:05.809+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    delete 
+    from
+        categories 
+    where
+        id=?
+2026-11-29T01:37:05.811+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        categories
+        (created_at, image_path, is_active, name, sort_order, updated_at, id) 
+    values
+        (?, ?, ?, ?, ?, ?, default)
+2026-11-29T01:37:05.815+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        c1_0.id,
+        c1_0.created_at,
+        c1_0.image_path,
+        c1_0.is_active,
+        c1_0.name,
+        c1_0.sort_order,
+        c1_0.updated_at 
+    from
+        categories c1_0 
+    where
+        c1_0.id=?
+2026-11-29T01:37:05.817+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    update
+        categories 
+    set
+        image_path=?,
+        is_active=?,
+        name=?,
+        sort_order=?,
+        updated_at=? 
+    where
+        id=?
+2026-11-29T01:37:05.821+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.sambarspicy.controller.CategoryController#patchCategory(Long, CategoryRequest)
+2026-11-29T01:37:05.823+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [com.sambarspicy.dto.CategoryRequest@516f3a40]
+2026-11-29T01:37:05.829+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        c1_0.id,
+        c1_0.created_at,
+        c1_0.image_path,
+        c1_0.is_active,
+        c1_0.name,
+        c1_0.sort_order,
+        c1_0.updated_at 
+    from
+        categories c1_0 
+    where
+        c1_0.id=? for update
+2026-11-29T01:37:05.831+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    update
+        categories 
+    set
+        image_path=?,
+        is_active=?,
+        name=?,
+        sort_order=?,
+        updated_at=? 
+    where
+        id=?
+2026-11-29T01:37:05.836+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-29T01:37:05.836+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [com.sambarspicy.dto.CategoryDto@21c3b7fc]
+2026-11-29T01:37:05.842+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.sambarspicy.controller.CategoryController#patchCategory(Long, CategoryRequest)
+2026-11-29T01:37:05.843+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [com.sambarspicy.dto.CategoryRequest@2dd48d16]
+2026-11-29T01:37:05.844+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        c1_0.id,
+        c1_0.created_at,
+        c1_0.image_path,
+        c1_0.is_active,
+        c1_0.name,
+        c1_0.sort_order,
+        c1_0.updated_at 
+    from
+        categories c1_0 
+    where
+        c1_0.id=? for update
+2026-11-29T01:37:05.846+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    update
+        categories 
+    set
+        image_path=?,
+        is_active=?,
+        name=?,
+        sort_order=?,
+        updated_at=? 
+    where
+        id=?
+2026-11-29T01:37:05.849+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-29T01:37:05.850+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [com.sambarspicy.dto.CategoryDto@65f1fa47]
+2026-11-29T01:37:05.852+05:30 DEBUG 21848 --- [sambar-spicy-backend] [        bg-io-1] org.hibernate.SQL                        : 
+    select
+        c1_0.id 
+    from
+        categories c1_0 
+    where
+        c1_0.image_path=? 
+    fetch
+        first ? rows only
+2026-11-29T01:37:05.853+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        menu_items
+        (category_id, created_at, description, dietary_type, estimated_unit_cost, half_estimated_unit_cost, half_selling_price, has_half_portion, image_path, is_available, name, selling_price, sku, sort_order, updated_at, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, default)
+2026-11-29T01:37:05.855+05:30 DEBUG 21848 --- [sambar-spicy-backend] [        bg-io-1] org.hibernate.SQL                        : 
+    select
+        mi1_0.id 
+    from
+        menu_items mi1_0 
+    where
+        mi1_0.image_path=? 
+    fetch
+        first ? rows only
+2026-11-29T01:37:05.857+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.sambarspicy.controller.MenuItemController#patchMenuItem(Long, MenuItemRequest)
+2026-11-29T01:37:05.859+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [com.sambarspicy.dto.MenuItemRequest@253596e8]
+2026-11-29T01:37:05.863+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        mi1_0.id,
+        mi1_0.category_id,
+        mi1_0.created_at,
+        mi1_0.description,
+        mi1_0.dietary_type,
+        mi1_0.estimated_unit_cost,
+        mi1_0.half_estimated_unit_cost,
+        mi1_0.half_selling_price,
+        mi1_0.has_half_portion,
+        mi1_0.image_path,
+        mi1_0.is_available,
+        mi1_0.name,
+        mi1_0.selling_price,
+        mi1_0.sku,
+        mi1_0.sort_order,
+        mi1_0.updated_at 
+    from
+        menu_items mi1_0 
+    where
+        mi1_0.id=? for update
+2026-11-29T01:37:05.866+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        c1_0.id,
+        c1_0.created_at,
+        c1_0.image_path,
+        c1_0.is_active,
+        c1_0.name,
+        c1_0.sort_order,
+        c1_0.updated_at 
+    from
+        categories c1_0 
+    where
+        c1_0.id=?
+2026-11-29T01:37:05.867+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    update
+        menu_items 
+    set
+        category_id=?,
+        description=?,
+        dietary_type=?,
+        estimated_unit_cost=?,
+        half_estimated_unit_cost=?,
+        half_selling_price=?,
+        has_half_portion=?,
+        image_path=?,
+        is_available=?,
+        name=?,
+        selling_price=?,
+        sku=?,
+        sort_order=?,
+        updated_at=? 
+    where
+        id=?
+2026-11-29T01:37:05.868+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-29T01:37:05.868+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [com.sambarspicy.dto.MenuItemDto@6fa802c]
+2026-11-29T01:37:05.870+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.sambarspicy.controller.MenuItemController#patchMenuItem(Long, MenuItemRequest)
+2026-11-29T01:37:05.871+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [com.sambarspicy.dto.MenuItemRequest@8896bf8]
+2026-11-29T01:37:05.873+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        mi1_0.id,
+        mi1_0.category_id,
+        mi1_0.created_at,
+        mi1_0.description,
+        mi1_0.dietary_type,
+        mi1_0.estimated_unit_cost,
+        mi1_0.half_estimated_unit_cost,
+        mi1_0.half_selling_price,
+        mi1_0.has_half_portion,
+        mi1_0.image_path,
+        mi1_0.is_available,
+        mi1_0.name,
+        mi1_0.selling_price,
+        mi1_0.sku,
+        mi1_0.sort_order,
+        mi1_0.updated_at 
+    from
+        menu_items mi1_0 
+    where
+        mi1_0.id=? for update
+2026-11-29T01:37:05.876+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        c1_0.id,
+        c1_0.created_at,
+        c1_0.image_path,
+        c1_0.is_active,
+        c1_0.name,
+        c1_0.sort_order,
+        c1_0.updated_at 
+    from
+        categories c1_0 
+    where
+        c1_0.id=?
+2026-11-29T01:37:05.877+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    update
+        menu_items 
+    set
+        category_id=?,
+        description=?,
+        dietary_type=?,
+        estimated_unit_cost=?,
+        half_estimated_unit_cost=?,
+        half_selling_price=?,
+        has_half_portion=?,
+        image_path=?,
+        is_available=?,
+        name=?,
+        selling_price=?,
+        sku=?,
+        sort_order=?,
+        updated_at=? 
+    where
+        id=?
+2026-11-29T01:37:05.880+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-29T01:37:05.880+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [com.sambarspicy.dto.MenuItemDto@7f4799b0]
+2026-11-29T01:37:05.884+05:30 DEBUG 21848 --- [sambar-spicy-backend] [        bg-io-2] org.hibernate.SQL                        : 
+    select
+        c1_0.id 
+    from
+        categories c1_0 
+    where
+        c1_0.image_path=? 
+    fetch
+        first ? rows only
+]]></system-out>
+  </testcase>
+  <testcase name="testAdminCreateCategory" classname="com.sambarspicy.MenuManagementIntegrationTest" time="0.063">
+    <system-out><![CDATA[2026-11-29T01:37:05.890+05:30 DEBUG 21848 --- [sambar-spicy-backend] [        bg-io-2] org.hibernate.SQL                        : 
+    select
+        mi1_0.id 
+    from
+        menu_items mi1_0 
+    where
+        mi1_0.image_path=? 
+    fetch
+        first ? rows only
+2026-11-29T01:37:05.900+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        bi1_0.id,
+        bi1_0.bill_id,
+        bi1_0.created_at,
+        bi1_0.estimated_unit_cost_snapshot,
+        bi1_0.item_name_snapshot,
+        bi1_0.line_discount_amount,
+        bi1_0.line_net_total,
+        bi1_0.line_total,
+        bi1_0.menu_item_id,
+        bi1_0.portion,
+        bi1_0.quantity,
+        bi1_0.unit_price 
+    from
+        bill_items bi1_0
+2026-11-29T01:37:05.902+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        b1_0.id,
+        b1_0.bill_number,
+        b1_0.business_date,
+        b1_0.cancel_reason,
+        b1_0.cancelled_at,
+        b1_0.cancelled_by,
+        b1_0.checkout_key,
+        b1_0.client_bill_id,
+        b1_0.created_at,
+        b1_0.created_by,
+        b1_0.discount_amount,
+        b1_0.held_at,
+        b1_0.hold_label,
+        b1_0.item_count,
+        b1_0.note,
+        b1_0.paid_at,
+        b1_0.paid_by,
+        b1_0.round_off_amount,
+        b1_0.status,
+        b1_0.store_address_snapshot,
+        b1_0.store_name_snapshot,
+        b1_0.store_phone_snapshot,
+        b1_0.subtotal_amount,
+        b1_0.total_amount,
+        b1_0.updated_at 
+    from
+        bills b1_0
+2026-11-29T01:37:05.906+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        mi1_0.id,
+        mi1_0.category_id,
+        mi1_0.created_at,
+        mi1_0.description,
+        mi1_0.dietary_type,
+        mi1_0.estimated_unit_cost,
+        mi1_0.half_estimated_unit_cost,
+        mi1_0.half_selling_price,
+        mi1_0.has_half_portion,
+        mi1_0.image_path,
+        mi1_0.is_available,
+        mi1_0.name,
+        mi1_0.selling_price,
+        mi1_0.sku,
+        mi1_0.sort_order,
+        mi1_0.updated_at 
+    from
+        menu_items mi1_0
+2026-11-29T01:37:05.909+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    delete 
+    from
+        menu_items 
+    where
+        id=?
+2026-11-29T01:37:05.912+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        c1_0.id,
+        c1_0.created_at,
+        c1_0.image_path,
+        c1_0.is_active,
+        c1_0.name,
+        c1_0.sort_order,
+        c1_0.updated_at 
+    from
+        categories c1_0
+2026-11-29T01:37:05.914+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    delete 
+    from
+        categories 
+    where
+        id=?
+2026-11-29T01:37:05.917+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        categories
+        (created_at, image_path, is_active, name, sort_order, updated_at, id) 
+    values
+        (?, ?, ?, ?, ?, ?, default)
+2026-11-29T01:37:05.924+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.sambarspicy.controller.CategoryController#createCategory(CategoryRequest)
+2026-11-29T01:37:05.928+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [com.sambarspicy.dto.CategoryRequest@4e98bd7]
+2026-11-29T01:37:05.948+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        c1_0.id 
+    from
+        categories c1_0 
+    where
+        upper(c1_0.name)=upper(?) 
+    fetch
+        first ? rows only
+2026-11-29T01:37:05.952+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        categories
+        (created_at, image_path, is_active, name, sort_order, updated_at, id) 
+    values
+        (?, ?, ?, ?, ?, ?, default)
+2026-11-29T01:37:05.953+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-29T01:37:05.954+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [com.sambarspicy.dto.CategoryDto@4622f7e6]
+]]></system-out>
+  </testcase>
+  <testcase name="testCannotDeleteCategoryWithItems" classname="com.sambarspicy.MenuManagementIntegrationTest" time="0.062">
+    <system-out><![CDATA[2026-11-29T01:37:05.963+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        bi1_0.id,
+        bi1_0.bill_id,
+        bi1_0.created_at,
+        bi1_0.estimated_unit_cost_snapshot,
+        bi1_0.item_name_snapshot,
+        bi1_0.line_discount_amount,
+        bi1_0.line_net_total,
+        bi1_0.line_total,
+        bi1_0.menu_item_id,
+        bi1_0.portion,
+        bi1_0.quantity,
+        bi1_0.unit_price 
+    from
+        bill_items bi1_0
+2026-11-29T01:37:05.967+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        b1_0.id,
+        b1_0.bill_number,
+        b1_0.business_date,
+        b1_0.cancel_reason,
+        b1_0.cancelled_at,
+        b1_0.cancelled_by,
+        b1_0.checkout_key,
+        b1_0.client_bill_id,
+        b1_0.created_at,
+        b1_0.created_by,
+        b1_0.discount_amount,
+        b1_0.held_at,
+        b1_0.hold_label,
+        b1_0.item_count,
+        b1_0.note,
+        b1_0.paid_at,
+        b1_0.paid_by,
+        b1_0.round_off_amount,
+        b1_0.status,
+        b1_0.store_address_snapshot,
+        b1_0.store_name_snapshot,
+        b1_0.store_phone_snapshot,
+        b1_0.subtotal_amount,
+        b1_0.total_amount,
+        b1_0.updated_at 
+    from
+        bills b1_0
+2026-11-29T01:37:05.971+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        mi1_0.id,
+        mi1_0.category_id,
+        mi1_0.created_at,
+        mi1_0.description,
+        mi1_0.dietary_type,
+        mi1_0.estimated_unit_cost,
+        mi1_0.half_estimated_unit_cost,
+        mi1_0.half_selling_price,
+        mi1_0.has_half_portion,
+        mi1_0.image_path,
+        mi1_0.is_available,
+        mi1_0.name,
+        mi1_0.selling_price,
+        mi1_0.sku,
+        mi1_0.sort_order,
+        mi1_0.updated_at 
+    from
+        menu_items mi1_0
+2026-11-29T01:37:05.973+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        c1_0.id,
+        c1_0.created_at,
+        c1_0.image_path,
+        c1_0.is_active,
+        c1_0.name,
+        c1_0.sort_order,
+        c1_0.updated_at 
+    from
+        categories c1_0
+2026-11-29T01:37:05.975+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    delete 
+    from
+        categories 
+    where
+        id=?
+2026-11-29T01:37:05.976+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    delete 
+    from
+        categories 
+    where
+        id=?
+2026-11-29T01:37:05.978+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        categories
+        (created_at, image_path, is_active, name, sort_order, updated_at, id) 
+    values
+        (?, ?, ?, ?, ?, ?, default)
+2026-11-29T01:37:05.981+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        menu_items
+        (category_id, created_at, description, dietary_type, estimated_unit_cost, half_estimated_unit_cost, half_selling_price, has_half_portion, image_path, is_available, name, selling_price, sku, sort_order, updated_at, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, default)
+2026-11-29T01:37:05.986+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.sambarspicy.controller.CategoryController#deleteCategory(Long)
+2026-11-29T01:37:05.992+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        c1_0.id,
+        c1_0.created_at,
+        c1_0.image_path,
+        c1_0.is_active,
+        c1_0.name,
+        c1_0.sort_order,
+        c1_0.updated_at 
+    from
+        categories c1_0 
+    where
+        c1_0.id=? for update
+2026-11-29T01:37:06.002+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        mi1_0.id 
+    from
+        menu_items mi1_0 
+    where
+        mi1_0.category_id=? 
+    fetch
+        first ? rows only
+2026-11-29T01:37:06.006+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] .m.m.a.ExceptionHandlerExceptionResolver : Using @ExceptionHandler com.sambarspicy.exception.GlobalExceptionHandler#handleConflict(ConflictException)
+2026-11-29T01:37:06.007+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-29T01:37:06.007+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [com.sambarspicy.dto.ErrorResponse@50f7031b]
+2026-11-29T01:37:06.007+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] .m.m.a.ExceptionHandlerExceptionResolver : Resolved [com.sambarspicy.exception.ConflictException: Cannot delete category 'South Indian Delights' because it contains associated menu items. Reassign or delete the items first.]
+]]></system-out>
+  </testcase>
+  <testcase name="testChangeDishAvailability" classname="com.sambarspicy.MenuManagementIntegrationTest" time="0.054">
+    <system-out><![CDATA[2026-11-29T01:37:06.025+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        bi1_0.id,
+        bi1_0.bill_id,
+        bi1_0.created_at,
+        bi1_0.estimated_unit_cost_snapshot,
+        bi1_0.item_name_snapshot,
+        bi1_0.line_discount_amount,
+        bi1_0.line_net_total,
+        bi1_0.line_total,
+        bi1_0.menu_item_id,
+        bi1_0.portion,
+        bi1_0.quantity,
+        bi1_0.unit_price 
+    from
+        bill_items bi1_0
+2026-11-29T01:37:06.029+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        b1_0.id,
+        b1_0.bill_number,
+        b1_0.business_date,
+        b1_0.cancel_reason,
+        b1_0.cancelled_at,
+        b1_0.cancelled_by,
+        b1_0.checkout_key,
+        b1_0.client_bill_id,
+        b1_0.created_at,
+        b1_0.created_by,
+        b1_0.discount_amount,
+        b1_0.held_at,
+        b1_0.hold_label,
+        b1_0.item_count,
+        b1_0.note,
+        b1_0.paid_at,
+        b1_0.paid_by,
+        b1_0.round_off_amount,
+        b1_0.status,
+        b1_0.store_address_snapshot,
+        b1_0.store_name_snapshot,
+        b1_0.store_phone_snapshot,
+        b1_0.subtotal_amount,
+        b1_0.total_amount,
+        b1_0.updated_at 
+    from
+        bills b1_0
+2026-11-29T01:37:06.032+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        mi1_0.id,
+        mi1_0.category_id,
+        mi1_0.created_at,
+        mi1_0.description,
+        mi1_0.dietary_type,
+        mi1_0.estimated_unit_cost,
+        mi1_0.half_estimated_unit_cost,
+        mi1_0.half_selling_price,
+        mi1_0.has_half_portion,
+        mi1_0.image_path,
+        mi1_0.is_available,
+        mi1_0.name,
+        mi1_0.selling_price,
+        mi1_0.sku,
+        mi1_0.sort_order,
+        mi1_0.updated_at 
+    from
+        menu_items mi1_0
+2026-11-29T01:37:06.035+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    delete 
+    from
+        menu_items 
+    where
+        id=?
+2026-11-29T01:37:06.040+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        c1_0.id,
+        c1_0.created_at,
+        c1_0.image_path,
+        c1_0.is_active,
+        c1_0.name,
+        c1_0.sort_order,
+        c1_0.updated_at 
+    from
+        categories c1_0
+2026-11-29T01:37:06.041+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    delete 
+    from
+        categories 
+    where
+        id=?
+2026-11-29T01:37:06.043+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        categories
+        (created_at, image_path, is_active, name, sort_order, updated_at, id) 
+    values
+        (?, ?, ?, ?, ?, ?, default)
+2026-11-29T01:37:06.046+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        menu_items
+        (category_id, created_at, description, dietary_type, estimated_unit_cost, half_estimated_unit_cost, half_selling_price, has_half_portion, image_path, is_available, name, selling_price, sku, sort_order, updated_at, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, default)
+2026-11-29T01:37:06.052+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.sambarspicy.controller.MenuItemController#patchMenuItem(Long, MenuItemRequest)
+2026-11-29T01:37:06.053+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [com.sambarspicy.dto.MenuItemRequest@15882e7e]
+2026-11-29T01:37:06.058+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        mi1_0.id,
+        mi1_0.category_id,
+        mi1_0.created_at,
+        mi1_0.description,
+        mi1_0.dietary_type,
+        mi1_0.estimated_unit_cost,
+        mi1_0.half_estimated_unit_cost,
+        mi1_0.half_selling_price,
+        mi1_0.has_half_portion,
+        mi1_0.image_path,
+        mi1_0.is_available,
+        mi1_0.name,
+        mi1_0.selling_price,
+        mi1_0.sku,
+        mi1_0.sort_order,
+        mi1_0.updated_at 
+    from
+        menu_items mi1_0 
+    where
+        mi1_0.id=? for update
+2026-11-29T01:37:06.061+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        c1_0.id,
+        c1_0.created_at,
+        c1_0.image_path,
+        c1_0.is_active,
+        c1_0.name,
+        c1_0.sort_order,
+        c1_0.updated_at 
+    from
+        categories c1_0 
+    where
+        c1_0.id=?
+2026-11-29T01:37:06.062+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    update
+        menu_items 
+    set
+        category_id=?,
+        description=?,
+        dietary_type=?,
+        estimated_unit_cost=?,
+        half_estimated_unit_cost=?,
+        half_selling_price=?,
+        has_half_portion=?,
+        image_path=?,
+        is_available=?,
+        name=?,
+        selling_price=?,
+        sku=?,
+        sort_order=?,
+        updated_at=? 
+    where
+        id=?
+2026-11-29T01:37:06.063+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-29T01:37:06.063+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [com.sambarspicy.dto.MenuItemDto@2f787374]
+2026-11-29T01:37:06.070+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        mi1_0.id,
+        mi1_0.category_id,
+        c1_0.id,
+        c1_0.created_at,
+        c1_0.image_path,
+        c1_0.is_active,
+        c1_0.name,
+        c1_0.sort_order,
+        c1_0.updated_at,
+        mi1_0.created_at,
+        mi1_0.description,
+        mi1_0.dietary_type,
+        mi1_0.estimated_unit_cost,
+        mi1_0.half_estimated_unit_cost,
+        mi1_0.half_selling_price,
+        mi1_0.has_half_portion,
+        mi1_0.image_path,
+        mi1_0.is_available,
+        mi1_0.name,
+        mi1_0.selling_price,
+        mi1_0.sku,
+        mi1_0.sort_order,
+        mi1_0.updated_at 
+    from
+        menu_items mi1_0 
+    join
+        categories c1_0 
+            on c1_0.id=mi1_0.category_id 
+    where
+        mi1_0.id=?
+]]></system-out>
+  </testcase>
+  <testcase name="testRejectFakeImage" classname="com.sambarspicy.MenuManagementIntegrationTest" time="0.064">
+    <system-out><![CDATA[2026-11-29T01:37:06.085+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        bi1_0.id,
+        bi1_0.bill_id,
+        bi1_0.created_at,
+        bi1_0.estimated_unit_cost_snapshot,
+        bi1_0.item_name_snapshot,
+        bi1_0.line_discount_amount,
+        bi1_0.line_net_total,
+        bi1_0.line_total,
+        bi1_0.menu_item_id,
+        bi1_0.portion,
+        bi1_0.quantity,
+        bi1_0.unit_price 
+    from
+        bill_items bi1_0
+2026-11-29T01:37:06.089+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        b1_0.id,
+        b1_0.bill_number,
+        b1_0.business_date,
+        b1_0.cancel_reason,
+        b1_0.cancelled_at,
+        b1_0.cancelled_by,
+        b1_0.checkout_key,
+        b1_0.client_bill_id,
+        b1_0.created_at,
+        b1_0.created_by,
+        b1_0.discount_amount,
+        b1_0.held_at,
+        b1_0.hold_label,
+        b1_0.item_count,
+        b1_0.note,
+        b1_0.paid_at,
+        b1_0.paid_by,
+        b1_0.round_off_amount,
+        b1_0.status,
+        b1_0.store_address_snapshot,
+        b1_0.store_name_snapshot,
+        b1_0.store_phone_snapshot,
+        b1_0.subtotal_amount,
+        b1_0.total_amount,
+        b1_0.updated_at 
+    from
+        bills b1_0
+2026-11-29T01:37:06.092+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        mi1_0.id,
+        mi1_0.category_id,
+        mi1_0.created_at,
+        mi1_0.description,
+        mi1_0.dietary_type,
+        mi1_0.estimated_unit_cost,
+        mi1_0.half_estimated_unit_cost,
+        mi1_0.half_selling_price,
+        mi1_0.has_half_portion,
+        mi1_0.image_path,
+        mi1_0.is_available,
+        mi1_0.name,
+        mi1_0.selling_price,
+        mi1_0.sku,
+        mi1_0.sort_order,
+        mi1_0.updated_at 
+    from
+        menu_items mi1_0
+2026-11-29T01:37:06.096+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    delete 
+    from
+        menu_items 
+    where
+        id=?
+2026-11-29T01:37:06.103+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        c1_0.id,
+        c1_0.created_at,
+        c1_0.image_path,
+        c1_0.is_active,
+        c1_0.name,
+        c1_0.sort_order,
+        c1_0.updated_at 
+    from
+        categories c1_0
+2026-11-29T01:37:06.106+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    delete 
+    from
+        categories 
+    where
+        id=?
+2026-11-29T01:37:06.107+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        categories
+        (created_at, image_path, is_active, name, sort_order, updated_at, id) 
+    values
+        (?, ?, ?, ?, ?, ?, default)
+2026-11-29T01:37:06.128+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.sambarspicy.controller.CategoryController#uploadImage(Long, MultipartFile)
+2026-11-29T01:37:06.133+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        c1_0.id,
+        c1_0.created_at,
+        c1_0.image_path,
+        c1_0.is_active,
+        c1_0.name,
+        c1_0.sort_order,
+        c1_0.updated_at 
+    from
+        categories c1_0 
+    where
+        c1_0.id=? for update
+2026-11-29T01:37:06.137+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] .m.m.a.ExceptionHandlerExceptionResolver : Using @ExceptionHandler com.sambarspicy.exception.GlobalExceptionHandler#handleIllegalArgument(IllegalArgumentException)
+2026-11-29T01:37:06.138+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-29T01:37:06.138+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [com.sambarspicy.dto.ErrorResponse@48cee73f]
+2026-11-29T01:37:06.138+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] .m.m.a.ExceptionHandlerExceptionResolver : Resolved [java.lang.IllegalArgumentException: Image contents do not match the file type]
+]]></system-out>
+  </testcase>
+  <testcase name="testRejectDuplicateCategory" classname="com.sambarspicy.MenuManagementIntegrationTest" time="0.038">
+    <system-out><![CDATA[2026-11-29T01:37:06.147+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        bi1_0.id,
+        bi1_0.bill_id,
+        bi1_0.created_at,
+        bi1_0.estimated_unit_cost_snapshot,
+        bi1_0.item_name_snapshot,
+        bi1_0.line_discount_amount,
+        bi1_0.line_net_total,
+        bi1_0.line_total,
+        bi1_0.menu_item_id,
+        bi1_0.portion,
+        bi1_0.quantity,
+        bi1_0.unit_price 
+    from
+        bill_items bi1_0
+2026-11-29T01:37:06.150+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        b1_0.id,
+        b1_0.bill_number,
+        b1_0.business_date,
+        b1_0.cancel_reason,
+        b1_0.cancelled_at,
+        b1_0.cancelled_by,
+        b1_0.checkout_key,
+        b1_0.client_bill_id,
+        b1_0.created_at,
+        b1_0.created_by,
+        b1_0.discount_amount,
+        b1_0.held_at,
+        b1_0.hold_label,
+        b1_0.item_count,
+        b1_0.note,
+        b1_0.paid_at,
+        b1_0.paid_by,
+        b1_0.round_off_amount,
+        b1_0.status,
+        b1_0.store_address_snapshot,
+        b1_0.store_name_snapshot,
+        b1_0.store_phone_snapshot,
+        b1_0.subtotal_amount,
+        b1_0.total_amount,
+        b1_0.updated_at 
+    from
+        bills b1_0
+2026-11-29T01:37:06.154+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        mi1_0.id,
+        mi1_0.category_id,
+        mi1_0.created_at,
+        mi1_0.description,
+        mi1_0.dietary_type,
+        mi1_0.estimated_unit_cost,
+        mi1_0.half_estimated_unit_cost,
+        mi1_0.half_selling_price,
+        mi1_0.has_half_portion,
+        mi1_0.image_path,
+        mi1_0.is_available,
+        mi1_0.name,
+        mi1_0.selling_price,
+        mi1_0.sku,
+        mi1_0.sort_order,
+        mi1_0.updated_at 
+    from
+        menu_items mi1_0
+2026-11-29T01:37:06.158+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        c1_0.id,
+        c1_0.created_at,
+        c1_0.image_path,
+        c1_0.is_active,
+        c1_0.name,
+        c1_0.sort_order,
+        c1_0.updated_at 
+    from
+        categories c1_0
+2026-11-29T01:37:06.160+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    delete 
+    from
+        categories 
+    where
+        id=?
+2026-11-29T01:37:06.162+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        categories
+        (created_at, image_path, is_active, name, sort_order, updated_at, id) 
+    values
+        (?, ?, ?, ?, ?, ?, default)
+2026-11-29T01:37:06.167+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.sambarspicy.controller.CategoryController#createCategory(CategoryRequest)
+2026-11-29T01:37:06.169+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [com.sambarspicy.dto.CategoryRequest@bf6f001]
+2026-11-29T01:37:06.172+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        c1_0.id 
+    from
+        categories c1_0 
+    where
+        upper(c1_0.name)=upper(?) 
+    fetch
+        first ? rows only
+2026-11-29T01:37:06.176+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] .m.m.a.ExceptionHandlerExceptionResolver : Using @ExceptionHandler com.sambarspicy.exception.GlobalExceptionHandler#handleDuplicateResource(DuplicateResourceException)
+2026-11-29T01:37:06.177+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-29T01:37:06.177+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [com.sambarspicy.dto.ErrorResponse@7cc6683]
+2026-11-29T01:37:06.178+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] .m.m.a.ExceptionHandlerExceptionResolver : Resolved [com.sambarspicy.exception.DuplicateResourceException: Category name already exists: South Indian Delights]
+]]></system-out>
+  </testcase>
+  <testcase name="testReadOnlyCanViewMenu" classname="com.sambarspicy.MenuManagementIntegrationTest" time="0.143">
+    <system-out><![CDATA[2026-11-29T01:37:06.190+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        bi1_0.id,
+        bi1_0.bill_id,
+        bi1_0.created_at,
+        bi1_0.estimated_unit_cost_snapshot,
+        bi1_0.item_name_snapshot,
+        bi1_0.line_discount_amount,
+        bi1_0.line_net_total,
+        bi1_0.line_total,
+        bi1_0.menu_item_id,
+        bi1_0.portion,
+        bi1_0.quantity,
+        bi1_0.unit_price 
+    from
+        bill_items bi1_0
+2026-11-29T01:37:06.195+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        b1_0.id,
+        b1_0.bill_number,
+        b1_0.business_date,
+        b1_0.cancel_reason,
+        b1_0.cancelled_at,
+        b1_0.cancelled_by,
+        b1_0.checkout_key,
+        b1_0.client_bill_id,
+        b1_0.created_at,
+        b1_0.created_by,
+        b1_0.discount_amount,
+        b1_0.held_at,
+        b1_0.hold_label,
+        b1_0.item_count,
+        b1_0.note,
+        b1_0.paid_at,
+        b1_0.paid_by,
+        b1_0.round_off_amount,
+        b1_0.status,
+        b1_0.store_address_snapshot,
+        b1_0.store_name_snapshot,
+        b1_0.store_phone_snapshot,
+        b1_0.subtotal_amount,
+        b1_0.total_amount,
+        b1_0.updated_at 
+    from
+        bills b1_0
+2026-11-29T01:37:06.198+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        mi1_0.id,
+        mi1_0.category_id,
+        mi1_0.created_at,
+        mi1_0.description,
+        mi1_0.dietary_type,
+        mi1_0.estimated_unit_cost,
+        mi1_0.half_estimated_unit_cost,
+        mi1_0.half_selling_price,
+        mi1_0.has_half_portion,
+        mi1_0.image_path,
+        mi1_0.is_available,
+        mi1_0.name,
+        mi1_0.selling_price,
+        mi1_0.sku,
+        mi1_0.sort_order,
+        mi1_0.updated_at 
+    from
+        menu_items mi1_0
+2026-11-29T01:37:06.201+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        c1_0.id,
+        c1_0.created_at,
+        c1_0.image_path,
+        c1_0.is_active,
+        c1_0.name,
+        c1_0.sort_order,
+        c1_0.updated_at 
+    from
+        categories c1_0
+2026-11-29T01:37:06.203+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    delete 
+    from
+        categories 
+    where
+        id=?
+2026-11-29T01:37:06.205+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        categories
+        (created_at, image_path, is_active, name, sort_order, updated_at, id) 
+    values
+        (?, ?, ?, ?, ?, ?, default)
+2026-11-29T01:37:06.209+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.sambarspicy.controller.CategoryController#getCategories(boolean)
+2026-11-29T01:37:06.218+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        c1_0.id,
+        c1_0.created_at,
+        c1_0.image_path,
+        c1_0.is_active,
+        c1_0.name,
+        c1_0.sort_order,
+        c1_0.updated_at 
+    from
+        categories c1_0 
+    order by
+        c1_0.sort_order
+2026-11-29T01:37:06.224+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-29T01:37:06.224+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [[com.sambarspicy.dto.CategoryDto@4144264]]
+2026-11-29T01:37:06.233+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.sambarspicy.controller.MenuItemController#getMenuItems(Long, String, String, String, boolean)
+2026-11-29T01:37:06.307+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        mi1_0.id,
+        mi1_0.category_id,
+        c1_0.id,
+        c1_0.created_at,
+        c1_0.image_path,
+        c1_0.is_active,
+        c1_0.name,
+        c1_0.sort_order,
+        c1_0.updated_at,
+        mi1_0.created_at,
+        mi1_0.description,
+        mi1_0.dietary_type,
+        mi1_0.estimated_unit_cost,
+        mi1_0.half_estimated_unit_cost,
+        mi1_0.half_selling_price,
+        mi1_0.has_half_portion,
+        mi1_0.image_path,
+        mi1_0.is_available,
+        mi1_0.name,
+        mi1_0.selling_price,
+        mi1_0.sku,
+        mi1_0.sort_order,
+        mi1_0.updated_at 
+    from
+        menu_items mi1_0 
+    join
+        categories c1_0 
+            on c1_0.id=mi1_0.category_id 
+    where
+        (
+            ? is null 
+            or mi1_0.category_id=?
+        ) 
+        and (
+            ?=false 
+            or mi1_0.is_available=true
+        ) 
+        and (
+            cast(? as varchar) is null 
+            or cast(? as varchar)='' 
+            or lower(mi1_0.name) like ('%'||lower(cast(? as varchar))||'%') escape '' 
+            or lower(mi1_0.sku) like ('%'||lower(cast(? as varchar))||'%') escape '' 
+            or lower(mi1_0.description) like ('%'||lower(cast(? as varchar))||'%') escape ''
+        ) 
+    order by
+        mi1_0.sort_order,
+        mi1_0.name
+2026-11-29T01:37:06.325+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-29T01:37:06.325+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [[]]
+]]></system-out>
+  </testcase>
+  <testcase name="testDietaryTypePersistence" classname="com.sambarspicy.MenuManagementIntegrationTest" time="0.132">
+    <system-out><![CDATA[2026-11-29T01:37:06.337+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        bi1_0.id,
+        bi1_0.bill_id,
+        bi1_0.created_at,
+        bi1_0.estimated_unit_cost_snapshot,
+        bi1_0.item_name_snapshot,
+        bi1_0.line_discount_amount,
+        bi1_0.line_net_total,
+        bi1_0.line_total,
+        bi1_0.menu_item_id,
+        bi1_0.portion,
+        bi1_0.quantity,
+        bi1_0.unit_price 
+    from
+        bill_items bi1_0
+2026-11-29T01:37:06.339+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        b1_0.id,
+        b1_0.bill_number,
+        b1_0.business_date,
+        b1_0.cancel_reason,
+        b1_0.cancelled_at,
+        b1_0.cancelled_by,
+        b1_0.checkout_key,
+        b1_0.client_bill_id,
+        b1_0.created_at,
+        b1_0.created_by,
+        b1_0.discount_amount,
+        b1_0.held_at,
+        b1_0.hold_label,
+        b1_0.item_count,
+        b1_0.note,
+        b1_0.paid_at,
+        b1_0.paid_by,
+        b1_0.round_off_amount,
+        b1_0.status,
+        b1_0.store_address_snapshot,
+        b1_0.store_name_snapshot,
+        b1_0.store_phone_snapshot,
+        b1_0.subtotal_amount,
+        b1_0.total_amount,
+        b1_0.updated_at 
+    from
+        bills b1_0
+2026-11-29T01:37:06.341+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        mi1_0.id,
+        mi1_0.category_id,
+        mi1_0.created_at,
+        mi1_0.description,
+        mi1_0.dietary_type,
+        mi1_0.estimated_unit_cost,
+        mi1_0.half_estimated_unit_cost,
+        mi1_0.half_selling_price,
+        mi1_0.has_half_portion,
+        mi1_0.image_path,
+        mi1_0.is_available,
+        mi1_0.name,
+        mi1_0.selling_price,
+        mi1_0.sku,
+        mi1_0.sort_order,
+        mi1_0.updated_at 
+    from
+        menu_items mi1_0
+2026-11-29T01:37:06.342+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        c1_0.id,
+        c1_0.created_at,
+        c1_0.image_path,
+        c1_0.is_active,
+        c1_0.name,
+        c1_0.sort_order,
+        c1_0.updated_at 
+    from
+        categories c1_0
+2026-11-29T01:37:06.343+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    delete 
+    from
+        categories 
+    where
+        id=?
+2026-11-29T01:37:06.344+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        categories
+        (created_at, image_path, is_active, name, sort_order, updated_at, id) 
+    values
+        (?, ?, ?, ?, ?, ?, default)
+2026-11-29T01:37:06.346+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.sambarspicy.controller.MenuItemController#createMenuItem(MenuItemRequest)
+2026-11-29T01:37:06.347+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [com.sambarspicy.dto.MenuItemRequest@f6018ec]
+2026-11-29T01:37:06.349+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        c1_0.id,
+        c1_0.created_at,
+        c1_0.image_path,
+        c1_0.is_active,
+        c1_0.name,
+        c1_0.sort_order,
+        c1_0.updated_at 
+    from
+        categories c1_0 
+    where
+        c1_0.id=?
+2026-11-29T01:37:06.352+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        mi1_0.id 
+    from
+        menu_items mi1_0 
+    where
+        mi1_0.category_id=? 
+        and upper(mi1_0.name)=upper(?) 
+    fetch
+        first ? rows only
+2026-11-29T01:37:06.353+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        menu_items
+        (category_id, created_at, description, dietary_type, estimated_unit_cost, half_estimated_unit_cost, half_selling_price, has_half_portion, image_path, is_available, name, selling_price, sku, sort_order, updated_at, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, default)
+2026-11-29T01:37:06.355+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-29T01:37:06.355+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [com.sambarspicy.dto.MenuItemDto@3022a40e]
+2026-11-29T01:37:06.359+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.sambarspicy.controller.MenuItemController#getMenuItemById(Long)
+2026-11-29T01:37:06.362+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        mi1_0.id,
+        mi1_0.category_id,
+        c1_0.id,
+        c1_0.created_at,
+        c1_0.image_path,
+        c1_0.is_active,
+        c1_0.name,
+        c1_0.sort_order,
+        c1_0.updated_at,
+        mi1_0.created_at,
+        mi1_0.description,
+        mi1_0.dietary_type,
+        mi1_0.estimated_unit_cost,
+        mi1_0.half_estimated_unit_cost,
+        mi1_0.half_selling_price,
+        mi1_0.has_half_portion,
+        mi1_0.image_path,
+        mi1_0.is_available,
+        mi1_0.name,
+        mi1_0.selling_price,
+        mi1_0.sku,
+        mi1_0.sort_order,
+        mi1_0.updated_at 
+    from
+        menu_items mi1_0 
+    join
+        categories c1_0 
+            on c1_0.id=mi1_0.category_id 
+    where
+        mi1_0.id=?
+2026-11-29T01:37:06.364+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-29T01:37:06.365+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [com.sambarspicy.dto.MenuItemDto@57f54007]
+2026-11-29T01:37:06.367+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.sambarspicy.controller.MenuItemController#getMenuItems(Long, String, String, String, boolean)
+2026-11-29T01:37:06.370+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        mi1_0.id,
+        mi1_0.category_id,
+        c1_0.id,
+        c1_0.created_at,
+        c1_0.image_path,
+        c1_0.is_active,
+        c1_0.name,
+        c1_0.sort_order,
+        c1_0.updated_at,
+        mi1_0.created_at,
+        mi1_0.description,
+        mi1_0.dietary_type,
+        mi1_0.estimated_unit_cost,
+        mi1_0.half_estimated_unit_cost,
+        mi1_0.half_selling_price,
+        mi1_0.has_half_portion,
+        mi1_0.image_path,
+        mi1_0.is_available,
+        mi1_0.name,
+        mi1_0.selling_price,
+        mi1_0.sku,
+        mi1_0.sort_order,
+        mi1_0.updated_at 
+    from
+        menu_items mi1_0 
+    join
+        categories c1_0 
+            on c1_0.id=mi1_0.category_id 
+    where
+        (
+            ? is null 
+            or mi1_0.category_id=?
+        ) 
+        and (
+            ?=false 
+            or mi1_0.is_available=true
+        ) 
+        and (
+            cast(? as varchar) is null 
+            or cast(? as varchar)='' 
+            or lower(mi1_0.name) like ('%'||lower(cast(? as varchar))||'%') escape '' 
+            or lower(mi1_0.sku) like ('%'||lower(cast(? as varchar))||'%') escape '' 
+            or lower(mi1_0.description) like ('%'||lower(cast(? as varchar))||'%') escape ''
+        ) 
+    order by
+        mi1_0.sort_order,
+        mi1_0.name
+2026-11-29T01:37:06.381+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-29T01:37:06.381+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [[com.sambarspicy.dto.MenuItemDto@2f6d5cff]]
+2026-11-29T01:37:06.391+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.sambarspicy.controller.MenuItemController#patchMenuItem(Long, MenuItemRequest)
+2026-11-29T01:37:06.393+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [com.sambarspicy.dto.MenuItemRequest@47331810]
+2026-11-29T01:37:06.396+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        mi1_0.id,
+        mi1_0.category_id,
+        mi1_0.created_at,
+        mi1_0.description,
+        mi1_0.dietary_type,
+        mi1_0.estimated_unit_cost,
+        mi1_0.half_estimated_unit_cost,
+        mi1_0.half_selling_price,
+        mi1_0.has_half_portion,
+        mi1_0.image_path,
+        mi1_0.is_available,
+        mi1_0.name,
+        mi1_0.selling_price,
+        mi1_0.sku,
+        mi1_0.sort_order,
+        mi1_0.updated_at 
+    from
+        menu_items mi1_0 
+    where
+        mi1_0.id=? for update
+2026-11-29T01:37:06.399+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        c1_0.id,
+        c1_0.created_at,
+        c1_0.image_path,
+        c1_0.is_active,
+        c1_0.name,
+        c1_0.sort_order,
+        c1_0.updated_at 
+    from
+        categories c1_0 
+    where
+        c1_0.id=?
+2026-11-29T01:37:06.401+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    update
+        menu_items 
+    set
+        category_id=?,
+        description=?,
+        dietary_type=?,
+        estimated_unit_cost=?,
+        half_estimated_unit_cost=?,
+        half_selling_price=?,
+        has_half_portion=?,
+        image_path=?,
+        is_available=?,
+        name=?,
+        selling_price=?,
+        sku=?,
+        sort_order=?,
+        updated_at=? 
+    where
+        id=?
+2026-11-29T01:37:06.404+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-29T01:37:06.404+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [com.sambarspicy.dto.MenuItemDto@158e1548]
+2026-11-29T01:37:06.410+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.sambarspicy.controller.MenuItemController#patchMenuItem(Long, MenuItemRequest)
+2026-11-29T01:37:06.412+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [com.sambarspicy.dto.MenuItemRequest@2c76c4f]
+2026-11-29T01:37:06.415+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        mi1_0.id,
+        mi1_0.category_id,
+        mi1_0.created_at,
+        mi1_0.description,
+        mi1_0.dietary_type,
+        mi1_0.estimated_unit_cost,
+        mi1_0.half_estimated_unit_cost,
+        mi1_0.half_selling_price,
+        mi1_0.has_half_portion,
+        mi1_0.image_path,
+        mi1_0.is_available,
+        mi1_0.name,
+        mi1_0.selling_price,
+        mi1_0.sku,
+        mi1_0.sort_order,
+        mi1_0.updated_at 
+    from
+        menu_items mi1_0 
+    where
+        mi1_0.id=? for update
+2026-11-29T01:37:06.418+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        c1_0.id,
+        c1_0.created_at,
+        c1_0.image_path,
+        c1_0.is_active,
+        c1_0.name,
+        c1_0.sort_order,
+        c1_0.updated_at 
+    from
+        categories c1_0 
+    where
+        c1_0.id=?
+2026-11-29T01:37:06.420+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    update
+        menu_items 
+    set
+        category_id=?,
+        description=?,
+        dietary_type=?,
+        estimated_unit_cost=?,
+        half_estimated_unit_cost=?,
+        half_selling_price=?,
+        has_half_portion=?,
+        image_path=?,
+        is_available=?,
+        name=?,
+        selling_price=?,
+        sku=?,
+        sort_order=?,
+        updated_at=? 
+    where
+        id=?
+2026-11-29T01:37:06.422+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-29T01:37:06.423+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [com.sambarspicy.dto.MenuItemDto@2e866270]
+2026-11-29T01:37:06.428+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.sambarspicy.controller.MenuItemController#patchMenuItem(Long, MenuItemRequest)
+2026-11-29T01:37:06.430+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [com.sambarspicy.dto.MenuItemRequest@db670a2]
+2026-11-29T01:37:06.435+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        mi1_0.id,
+        mi1_0.category_id,
+        mi1_0.created_at,
+        mi1_0.description,
+        mi1_0.dietary_type,
+        mi1_0.estimated_unit_cost,
+        mi1_0.half_estimated_unit_cost,
+        mi1_0.half_selling_price,
+        mi1_0.has_half_portion,
+        mi1_0.image_path,
+        mi1_0.is_available,
+        mi1_0.name,
+        mi1_0.selling_price,
+        mi1_0.sku,
+        mi1_0.sort_order,
+        mi1_0.updated_at 
+    from
+        menu_items mi1_0 
+    where
+        mi1_0.id=? for update
+2026-11-29T01:37:06.441+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] .m.m.a.ExceptionHandlerExceptionResolver : Using @ExceptionHandler com.sambarspicy.exception.GlobalExceptionHandler#handleIllegalArgument(IllegalArgumentException)
+2026-11-29T01:37:06.441+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-29T01:37:06.442+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [com.sambarspicy.dto.ErrorResponse@466373a9]
+2026-11-29T01:37:06.442+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] .m.m.a.ExceptionHandlerExceptionResolver : Resolved [java.lang.IllegalArgumentException: Invalid dietary type. Choose UNSPECIFIED, VEG, NON_VEG, or EGG.]
+2026-11-29T01:37:06.447+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.sambarspicy.controller.MenuItemController#getMenuItemById(Long)
+2026-11-29T01:37:06.451+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        mi1_0.id,
+        mi1_0.category_id,
+        c1_0.id,
+        c1_0.created_at,
+        c1_0.image_path,
+        c1_0.is_active,
+        c1_0.name,
+        c1_0.sort_order,
+        c1_0.updated_at,
+        mi1_0.created_at,
+        mi1_0.description,
+        mi1_0.dietary_type,
+        mi1_0.estimated_unit_cost,
+        mi1_0.half_estimated_unit_cost,
+        mi1_0.half_selling_price,
+        mi1_0.has_half_portion,
+        mi1_0.image_path,
+        mi1_0.is_available,
+        mi1_0.name,
+        mi1_0.selling_price,
+        mi1_0.sku,
+        mi1_0.sort_order,
+        mi1_0.updated_at 
+    from
+        menu_items mi1_0 
+    join
+        categories c1_0 
+            on c1_0.id=mi1_0.category_id 
+    where
+        mi1_0.id=?
+2026-11-29T01:37:06.457+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-29T01:37:06.458+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [com.sambarspicy.dto.MenuItemDto@bc61de6]
+]]></system-out>
+  </testcase>
+  <testcase name="testAdminEditAndDeactivateCategory" classname="com.sambarspicy.MenuManagementIntegrationTest" time="0.049">
+    <system-out><![CDATA[2026-11-29T01:37:06.469+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        bi1_0.id,
+        bi1_0.bill_id,
+        bi1_0.created_at,
+        bi1_0.estimated_unit_cost_snapshot,
+        bi1_0.item_name_snapshot,
+        bi1_0.line_discount_amount,
+        bi1_0.line_net_total,
+        bi1_0.line_total,
+        bi1_0.menu_item_id,
+        bi1_0.portion,
+        bi1_0.quantity,
+        bi1_0.unit_price 
+    from
+        bill_items bi1_0
+2026-11-29T01:37:06.474+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        b1_0.id,
+        b1_0.bill_number,
+        b1_0.business_date,
+        b1_0.cancel_reason,
+        b1_0.cancelled_at,
+        b1_0.cancelled_by,
+        b1_0.checkout_key,
+        b1_0.client_bill_id,
+        b1_0.created_at,
+        b1_0.created_by,
+        b1_0.discount_amount,
+        b1_0.held_at,
+        b1_0.hold_label,
+        b1_0.item_count,
+        b1_0.note,
+        b1_0.paid_at,
+        b1_0.paid_by,
+        b1_0.round_off_amount,
+        b1_0.status,
+        b1_0.store_address_snapshot,
+        b1_0.store_name_snapshot,
+        b1_0.store_phone_snapshot,
+        b1_0.subtotal_amount,
+        b1_0.total_amount,
+        b1_0.updated_at 
+    from
+        bills b1_0
+2026-11-29T01:37:06.477+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        mi1_0.id,
+        mi1_0.category_id,
+        mi1_0.created_at,
+        mi1_0.description,
+        mi1_0.dietary_type,
+        mi1_0.estimated_unit_cost,
+        mi1_0.half_estimated_unit_cost,
+        mi1_0.half_selling_price,
+        mi1_0.has_half_portion,
+        mi1_0.image_path,
+        mi1_0.is_available,
+        mi1_0.name,
+        mi1_0.selling_price,
+        mi1_0.sku,
+        mi1_0.sort_order,
+        mi1_0.updated_at 
+    from
+        menu_items mi1_0
+2026-11-29T01:37:06.479+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    delete 
+    from
+        menu_items 
+    where
+        id=?
+2026-11-29T01:37:06.481+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        c1_0.id,
+        c1_0.created_at,
+        c1_0.image_path,
+        c1_0.is_active,
+        c1_0.name,
+        c1_0.sort_order,
+        c1_0.updated_at 
+    from
+        categories c1_0
+2026-11-29T01:37:06.485+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    delete 
+    from
+        categories 
+    where
+        id=?
+2026-11-29T01:37:06.488+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        categories
+        (created_at, image_path, is_active, name, sort_order, updated_at, id) 
+    values
+        (?, ?, ?, ?, ?, ?, default)
+2026-11-29T01:37:06.491+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.sambarspicy.controller.CategoryController#patchCategory(Long, CategoryRequest)
+2026-11-29T01:37:06.492+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [com.sambarspicy.dto.CategoryRequest@4daaeaeb]
+2026-11-29T01:37:06.493+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        c1_0.id,
+        c1_0.created_at,
+        c1_0.image_path,
+        c1_0.is_active,
+        c1_0.name,
+        c1_0.sort_order,
+        c1_0.updated_at 
+    from
+        categories c1_0 
+    where
+        c1_0.id=? for update
+2026-11-29T01:37:06.497+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        c1_0.id 
+    from
+        categories c1_0 
+    where
+        upper(c1_0.name)=upper(?) 
+        and c1_0.id<>? 
+    fetch
+        first ? rows only
+2026-11-29T01:37:06.502+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    update
+        categories 
+    set
+        image_path=?,
+        is_active=?,
+        name=?,
+        sort_order=?,
+        updated_at=? 
+    where
+        id=?
+2026-11-29T01:37:06.505+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-29T01:37:06.505+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [com.sambarspicy.dto.CategoryDto@4bc502be]
+2026-11-29T01:37:06.507+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        c1_0.id,
+        c1_0.created_at,
+        c1_0.image_path,
+        c1_0.is_active,
+        c1_0.name,
+        c1_0.sort_order,
+        c1_0.updated_at 
+    from
+        categories c1_0 
+    where
+        c1_0.id=?
+]]></system-out>
+  </testcase>
+  <testcase name="testCannotDeleteMenuItemWithBillHistory" classname="com.sambarspicy.MenuManagementIntegrationTest" time="0.104">
+    <system-out><![CDATA[2026-11-29T01:37:06.526+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        bi1_0.id,
+        bi1_0.bill_id,
+        bi1_0.created_at,
+        bi1_0.estimated_unit_cost_snapshot,
+        bi1_0.item_name_snapshot,
+        bi1_0.line_discount_amount,
+        bi1_0.line_net_total,
+        bi1_0.line_total,
+        bi1_0.menu_item_id,
+        bi1_0.portion,
+        bi1_0.quantity,
+        bi1_0.unit_price 
+    from
+        bill_items bi1_0
+2026-11-29T01:37:06.529+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        b1_0.id,
+        b1_0.bill_number,
+        b1_0.business_date,
+        b1_0.cancel_reason,
+        b1_0.cancelled_at,
+        b1_0.cancelled_by,
+        b1_0.checkout_key,
+        b1_0.client_bill_id,
+        b1_0.created_at,
+        b1_0.created_by,
+        b1_0.discount_amount,
+        b1_0.held_at,
+        b1_0.hold_label,
+        b1_0.item_count,
+        b1_0.note,
+        b1_0.paid_at,
+        b1_0.paid_by,
+        b1_0.round_off_amount,
+        b1_0.status,
+        b1_0.store_address_snapshot,
+        b1_0.store_name_snapshot,
+        b1_0.store_phone_snapshot,
+        b1_0.subtotal_amount,
+        b1_0.total_amount,
+        b1_0.updated_at 
+    from
+        bills b1_0
+2026-11-29T01:37:06.537+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        mi1_0.id,
+        mi1_0.category_id,
+        mi1_0.created_at,
+        mi1_0.description,
+        mi1_0.dietary_type,
+        mi1_0.estimated_unit_cost,
+        mi1_0.half_estimated_unit_cost,
+        mi1_0.half_selling_price,
+        mi1_0.has_half_portion,
+        mi1_0.image_path,
+        mi1_0.is_available,
+        mi1_0.name,
+        mi1_0.selling_price,
+        mi1_0.sku,
+        mi1_0.sort_order,
+        mi1_0.updated_at 
+    from
+        menu_items mi1_0
+2026-11-29T01:37:06.543+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        c1_0.id,
+        c1_0.created_at,
+        c1_0.image_path,
+        c1_0.is_active,
+        c1_0.name,
+        c1_0.sort_order,
+        c1_0.updated_at 
+    from
+        categories c1_0
+2026-11-29T01:37:06.546+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    delete 
+    from
+        categories 
+    where
+        id=?
+2026-11-29T01:37:06.554+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        categories
+        (created_at, image_path, is_active, name, sort_order, updated_at, id) 
+    values
+        (?, ?, ?, ?, ?, ?, default)
+2026-11-29T01:37:06.563+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        menu_items
+        (category_id, created_at, description, dietary_type, estimated_unit_cost, half_estimated_unit_cost, half_selling_price, has_half_portion, image_path, is_available, name, selling_price, sku, sort_order, updated_at, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, default)
+2026-11-29T01:37:06.572+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.full_name,
+        u1_0.is_active,
+        u1_0.last_login_at,
+        u1_0.password_hash,
+        u1_0.role,
+        u1_0.updated_at,
+        u1_0.username 
+    from
+        users u1_0 
+    where
+        u1_0.id=?
+2026-11-29T01:37:06.592+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        null,
+        u1_0.created_at,
+        u1_0.full_name,
+        u1_0.is_active,
+        u1_0.last_login_at,
+        u1_0.password_hash,
+        u1_0.role,
+        u1_0.updated_at,
+        u1_0.username 
+    from
+        users u1_0 
+    where
+        u1_0.id=?
+2026-11-29T01:37:06.593+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        bills
+        (bill_number, business_date, cancel_reason, cancelled_at, cancelled_by, checkout_key, client_bill_id, created_at, created_by, discount_amount, held_at, hold_label, item_count, note, paid_at, paid_by, round_off_amount, status, store_address_snapshot, store_name_snapshot, store_phone_snapshot, subtotal_amount, total_amount, updated_at, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, default)
+2026-11-29T01:37:06.597+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        bill_items
+        (bill_id, created_at, estimated_unit_cost_snapshot, item_name_snapshot, line_discount_amount, menu_item_id, portion, quantity, unit_price, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, default)
+2026-11-29T01:37:06.601+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.sambarspicy.controller.MenuItemController#deleteMenuItem(Long)
+2026-11-29T01:37:06.603+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        mi1_0.id,
+        mi1_0.category_id,
+        mi1_0.created_at,
+        mi1_0.description,
+        mi1_0.dietary_type,
+        mi1_0.estimated_unit_cost,
+        mi1_0.half_estimated_unit_cost,
+        mi1_0.half_selling_price,
+        mi1_0.has_half_portion,
+        mi1_0.image_path,
+        mi1_0.is_available,
+        mi1_0.name,
+        mi1_0.selling_price,
+        mi1_0.sku,
+        mi1_0.sort_order,
+        mi1_0.updated_at 
+    from
+        menu_items mi1_0 
+    where
+        mi1_0.id=? for update
+2026-11-29T01:37:06.610+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        bi1_0.id 
+    from
+        bill_items bi1_0 
+    where
+        bi1_0.menu_item_id=? 
+    fetch
+        first ? rows only
+2026-11-29T01:37:06.612+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] .m.m.a.ExceptionHandlerExceptionResolver : Using @ExceptionHandler com.sambarspicy.exception.GlobalExceptionHandler#handleConflict(ConflictException)
+2026-11-29T01:37:06.612+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-29T01:37:06.613+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [com.sambarspicy.dto.ErrorResponse@534a1469]
+2026-11-29T01:37:06.614+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] .m.m.a.ExceptionHandlerExceptionResolver : Resolved [com.sambarspicy.exception.ConflictException: Cannot delete menu item 'Masala Chai' because it is referenced in past bills. Please mark it as unavailable instead.]
+]]></system-out>
+  </testcase>
+  <testcase name="testRejectHalfPortionWithoutPrice" classname="com.sambarspicy.MenuManagementIntegrationTest" time="0.058">
+    <system-out><![CDATA[2026-11-29T01:37:06.631+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        bi1_0.id,
+        bi1_0.bill_id,
+        bi1_0.created_at,
+        bi1_0.estimated_unit_cost_snapshot,
+        bi1_0.item_name_snapshot,
+        bi1_0.line_discount_amount,
+        bi1_0.line_net_total,
+        bi1_0.line_total,
+        bi1_0.menu_item_id,
+        bi1_0.portion,
+        bi1_0.quantity,
+        bi1_0.unit_price 
+    from
+        bill_items bi1_0
+2026-11-29T01:37:06.634+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    delete 
+    from
+        bill_items 
+    where
+        id=?
+2026-11-29T01:37:06.637+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        b1_0.id,
+        b1_0.bill_number,
+        b1_0.business_date,
+        b1_0.cancel_reason,
+        b1_0.cancelled_at,
+        b1_0.cancelled_by,
+        b1_0.checkout_key,
+        b1_0.client_bill_id,
+        b1_0.created_at,
+        b1_0.created_by,
+        b1_0.discount_amount,
+        b1_0.held_at,
+        b1_0.hold_label,
+        b1_0.item_count,
+        b1_0.note,
+        b1_0.paid_at,
+        b1_0.paid_by,
+        b1_0.round_off_amount,
+        b1_0.status,
+        b1_0.store_address_snapshot,
+        b1_0.store_name_snapshot,
+        b1_0.store_phone_snapshot,
+        b1_0.subtotal_amount,
+        b1_0.total_amount,
+        b1_0.updated_at 
+    from
+        bills b1_0
+2026-11-29T01:37:06.638+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        bp1_0.id,
+        bp1_0.amount,
+        bp1_0.bill_id,
+        bp1_0.change_amount,
+        bp1_0.payment_method,
+        bp1_0.recorded_at,
+        bp1_0.recorded_by,
+        bp1_0.reference_number,
+        bp1_0.tendered_amount 
+    from
+        bill_payments bp1_0 
+    where
+        bp1_0.bill_id=?
+2026-11-29T01:37:06.641+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        bi1_0.bill_id,
+        bi1_0.id,
+        bi1_0.created_at,
+        bi1_0.estimated_unit_cost_snapshot,
+        bi1_0.item_name_snapshot,
+        bi1_0.line_discount_amount,
+        bi1_0.line_net_total,
+        bi1_0.line_total,
+        bi1_0.menu_item_id,
+        bi1_0.portion,
+        bi1_0.quantity,
+        bi1_0.unit_price 
+    from
+        bill_items bi1_0 
+    where
+        bi1_0.bill_id=?
+2026-11-29T01:37:06.643+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    delete 
+    from
+        bills 
+    where
+        id=?
+2026-11-29T01:37:06.645+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        mi1_0.id,
+        mi1_0.category_id,
+        mi1_0.created_at,
+        mi1_0.description,
+        mi1_0.dietary_type,
+        mi1_0.estimated_unit_cost,
+        mi1_0.half_estimated_unit_cost,
+        mi1_0.half_selling_price,
+        mi1_0.has_half_portion,
+        mi1_0.image_path,
+        mi1_0.is_available,
+        mi1_0.name,
+        mi1_0.selling_price,
+        mi1_0.sku,
+        mi1_0.sort_order,
+        mi1_0.updated_at 
+    from
+        menu_items mi1_0
+2026-11-29T01:37:06.646+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    delete 
+    from
+        menu_items 
+    where
+        id=?
+2026-11-29T01:37:06.648+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        c1_0.id,
+        c1_0.created_at,
+        c1_0.image_path,
+        c1_0.is_active,
+        c1_0.name,
+        c1_0.sort_order,
+        c1_0.updated_at 
+    from
+        categories c1_0
+2026-11-29T01:37:06.650+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    delete 
+    from
+        categories 
+    where
+        id=?
+2026-11-29T01:37:06.654+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        categories
+        (created_at, image_path, is_active, name, sort_order, updated_at, id) 
+    values
+        (?, ?, ?, ?, ?, ?, default)
+2026-11-29T01:37:06.666+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.sambarspicy.controller.MenuItemController#createMenuItem(MenuItemRequest)
+2026-11-29T01:37:06.669+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [com.sambarspicy.dto.MenuItemRequest@1f422c86]
+2026-11-29T01:37:06.672+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        c1_0.id,
+        c1_0.created_at,
+        c1_0.image_path,
+        c1_0.is_active,
+        c1_0.name,
+        c1_0.sort_order,
+        c1_0.updated_at 
+    from
+        categories c1_0 
+    where
+        c1_0.id=?
+2026-11-29T01:37:06.676+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        mi1_0.id 
+    from
+        menu_items mi1_0 
+    where
+        mi1_0.category_id=? 
+        and upper(mi1_0.name)=upper(?) 
+    fetch
+        first ? rows only
+2026-11-29T01:37:06.678+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] .m.m.a.ExceptionHandlerExceptionResolver : Using @ExceptionHandler com.sambarspicy.exception.GlobalExceptionHandler#handleIllegalArgument(IllegalArgumentException)
+2026-11-29T01:37:06.679+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-29T01:37:06.679+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [com.sambarspicy.dto.ErrorResponse@2c972ac4]
+2026-11-29T01:37:06.679+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] .m.m.a.ExceptionHandlerExceptionResolver : Resolved [java.lang.IllegalArgumentException: Half selling price is required and must be non-negative when half portion is enabled]
+]]></system-out>
+  </testcase>
+  <testcase name="testReadOnlyCannotCreateDish" classname="com.sambarspicy.MenuManagementIntegrationTest" time="0.025">
+    <system-out><![CDATA[2026-11-29T01:37:06.689+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        bi1_0.id,
+        bi1_0.bill_id,
+        bi1_0.created_at,
+        bi1_0.estimated_unit_cost_snapshot,
+        bi1_0.item_name_snapshot,
+        bi1_0.line_discount_amount,
+        bi1_0.line_net_total,
+        bi1_0.line_total,
+        bi1_0.menu_item_id,
+        bi1_0.portion,
+        bi1_0.quantity,
+        bi1_0.unit_price 
+    from
+        bill_items bi1_0
+2026-11-29T01:37:06.694+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        b1_0.id,
+        b1_0.bill_number,
+        b1_0.business_date,
+        b1_0.cancel_reason,
+        b1_0.cancelled_at,
+        b1_0.cancelled_by,
+        b1_0.checkout_key,
+        b1_0.client_bill_id,
+        b1_0.created_at,
+        b1_0.created_by,
+        b1_0.discount_amount,
+        b1_0.held_at,
+        b1_0.hold_label,
+        b1_0.item_count,
+        b1_0.note,
+        b1_0.paid_at,
+        b1_0.paid_by,
+        b1_0.round_off_amount,
+        b1_0.status,
+        b1_0.store_address_snapshot,
+        b1_0.store_name_snapshot,
+        b1_0.store_phone_snapshot,
+        b1_0.subtotal_amount,
+        b1_0.total_amount,
+        b1_0.updated_at 
+    from
+        bills b1_0
+2026-11-29T01:37:06.697+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        mi1_0.id,
+        mi1_0.category_id,
+        mi1_0.created_at,
+        mi1_0.description,
+        mi1_0.dietary_type,
+        mi1_0.estimated_unit_cost,
+        mi1_0.half_estimated_unit_cost,
+        mi1_0.half_selling_price,
+        mi1_0.has_half_portion,
+        mi1_0.image_path,
+        mi1_0.is_available,
+        mi1_0.name,
+        mi1_0.selling_price,
+        mi1_0.sku,
+        mi1_0.sort_order,
+        mi1_0.updated_at 
+    from
+        menu_items mi1_0
+2026-11-29T01:37:06.700+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    select
+        c1_0.id,
+        c1_0.created_at,
+        c1_0.image_path,
+        c1_0.is_active,
+        c1_0.name,
+        c1_0.sort_order,
+        c1_0.updated_at 
+    from
+        categories c1_0
+2026-11-29T01:37:06.702+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    delete 
+    from
+        categories 
+    where
+        id=?
+2026-11-29T01:37:06.704+05:30 DEBUG 21848 --- [sambar-spicy-backend] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        categories
+        (created_at, image_path, is_active, name, sort_order, updated_at, id) 
+    values
+        (?, ?, ?, ?, ?, ?, default)
+]]></system-out>
+  </testcase>
+</testsuite>

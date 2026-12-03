@@ -1,0 +1,33 @@
+
+# sambarandspicyFull
+services:
+  sambar-backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: tanmayrana/sambar-spicy-backendBackUp:latest
+    container_name: sambar-spicy-backendBackUp
+    restart: always
+    ports:
+      - "8080:8080"
+    environment:
+      - PORT=8080
+      - SPRING_PROFILES_ACTIVE=${SPRING_PROFILES_ACTIVE:-}
+      - JWT_SECRET
+      - APP_BOOTSTRAP_ADMIN_PASSWORD=${APP_BOOTSTRAP_ADMIN_PASSWORD:-Admin@123}
+      - APP_BOOTSTRAP_CASHIER_PASSWORD=${APP_BOOTSTRAP_CASHIER_PASSWORD:-Cashier@123}
+      - APP_BOOTSTRAP_VIEWER_PASSWORD=${APP_BOOTSTRAP_VIEWER_PASSWORD:-Viewer@123}
+      - SPRING_DATASOURCE_URL=${SPRING_DATASOURCE_URL:?Set SPRING_DATASOURCE_URL}
+      - SPRING_DATASOURCE_USERNAME=${SPRING_DATASOURCE_USERNAME:?Set SPRING_DATASOURCE_USERNAME}
+      - SPRING_DATASOURCE_PASSWORD=${SPRING_DATASOURCE_PASSWORD:?Set SPRING_DATASOURCE_PASSWORD}
+      - PUBLIC_MENU_CACHE_ENABLED=true
+      # Render Internal Redis
+      - REDIS_URL=${REDIS_URL:-redis://red-dc1sq959fdbs73bpb610:6379}
+      - REDIS_DATABASE=0
+      - REDIS_CONNECT_TIMEOUT=500ms
+      - REDIS_TIMEOUT=500ms
+      - APP_CORS_ALLOWED_ORIGINS=${APP_CORS_ALLOWED_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}
+      - JWT_COOKIE_SECURE=${JWT_COOKIE_SECURE:-false}
+      - IMAGEKIT_PRIVATE_KEY=${IMAGEKIT_PRIVATE_KEY:-}
+      - IMAGEKIT_URL_ENDPOINT=${IMAGEKIT_URL_ENDPOINT:-}
+      - IMAGEKIT_FOLDER=${IMAGEKIT_FOLDER:-/sambar-spicy/menu}
